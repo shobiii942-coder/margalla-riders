@@ -70,7 +70,8 @@ button,input,select,textarea{font:inherit;color:inherit}
 .hero .cta{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
 .hero{min-height:clamp(460px,52vw,640px);display:flex;flex-direction:column;justify-content:flex-end;background:#0B1220}
 .hero .wrap{width:100%}
-#scene{position:absolute;inset:0;width:100%;height:100%;display:block}
+#scene{position:absolute;inset:0;width:100%;height:100%;display:block;object-fit:cover;background:radial-gradient(120% 90% at 80% 20%,#3B4F78,#0B1220);opacity:0;transition:opacity .6s}
+#scene.ready{opacity:1}
 .scrim{position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(6,8,10,.88) 0%,rgba(6,8,10,.55) 42%,rgba(6,8,10,0) 70%),linear-gradient(0deg,rgba(11,13,14,.95) 0%,rgba(11,13,14,0) 38%)}
 @media (max-width:860px){
   .hero{min-height:0;background:var(--bg)}
@@ -169,6 +170,30 @@ textarea{resize:vertical;min-height:80px}
 .card .actions .btn{flex:1}
 .sample-tag{font-family:var(--mono);font-size:9.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--amber);border:1px solid var(--amber);border-radius:4px;padding:1px 5px;margin-left:6px;vertical-align:middle}
 
+/* weather */
+.dtop{display:flex;justify-content:space-between;align-items:flex-start;gap:2px;min-width:0}
+.dwx{display:inline-flex;align-items:center;gap:1px;font-family:var(--mono);font-size:10px;color:var(--ink);white-space:nowrap}
+.dwx.typ{opacity:.55}
+.dwx.warn{color:var(--danger)}
+.day.mine::after{top:auto!important;bottom:6px}
+@media (max-width:520px){.dwx .wxi{display:none}}
+.wxi{flex:none;display:inline-block;vertical-align:middle}
+.wxbox{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px}
+.dlg .wxbox,.ride .wxbox{background:var(--sunk);border-color:transparent}
+.wxrows{display:grid;gap:6px}
+.wxrow{display:flex;align-items:center;gap:10px;padding:6px 2px;border-bottom:1px dashed var(--line)}
+.wxrow:last-child{border-bottom:0}
+.wxrow b{display:block;font-weight:600;font-size:14px}
+.wxrow span{display:block;font-size:12.5px;color:var(--muted)}
+.wxrow em{display:block;font-style:normal;font-size:12px;font-weight:600;color:var(--danger)}
+.wx-t{font-family:var(--mono);font-weight:700;font-size:16px;white-space:nowrap;text-align:right}
+.wx-t small{display:block;font-size:11px;color:var(--muted);font-weight:500}
+.wxsum{font-size:13.5px;padding:8px 10px;border-radius:8px;margin-bottom:8px;background:color-mix(in srgb,var(--ok) 12%,transparent);border:1px solid color-mix(in srgb,var(--ok) 45%,transparent)}
+.wxsum.warn{background:color-mix(in srgb,var(--danger) 10%,transparent);border-color:color-mix(in srgb,var(--danger) 45%,transparent)}
+.wxchip{display:inline-flex;align-items:center;gap:5px;font-family:var(--mono);font-size:11.5px;background:var(--sunk);border:1px solid var(--line);border-radius:99px;padding:2px 9px 2px 4px;white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:ellipsis}
+.wxchip.warn{border-color:var(--danger)}
+.foot{margin-top:40px;padding-top:16px;border-top:1px solid var(--line);font-size:12px;color:var(--muted)}
+.foot a{color:var(--amber)}
 /* routes */
 .rcard{padding-top:0}
 .rhead{display:block;margin:0 -16px;padding:14px 0 0;background:linear-gradient(180deg,var(--sunk),transparent);border:0;cursor:pointer;position:relative;width:calc(100% + 32px)}
@@ -197,7 +222,7 @@ textarea{resize:vertical;min-height:80px}
 .stages em,.stops em{font-style:normal;font-family:var(--mono);font-size:11.5px;color:var(--muted);white-space:nowrap}
 .stops li{display:flex;justify-content:space-between;gap:10px;padding:0 0 6px 18px;border-bottom:1px dashed var(--line);position:relative}
 .stops li::before{content:"";position:absolute;left:2px;top:7px;width:8px;height:8px;border-radius:50%;border:2px solid var(--sign)}
-.stops li:last-child::before{background:var(--sign)}
+.rstops li:last-child::before{background:var(--sign)}
 .hls{display:grid;gap:8px}
 .hl{display:flex;gap:10px;align-items:flex-start;background:var(--sunk);border-radius:10px;padding:10px 12px;border-left:3px solid var(--muted)}
 .hl p{margin:2px 0;font-size:14px}
@@ -264,6 +289,71 @@ textarea{resize:vertical;min-height:80px}
 .route .line::before{content:"";position:absolute;left:0;right:0;top:50%;border-top:2px dashed var(--amber);opacity:.8}
 .route .line span{position:relative;background:var(--sunk);padding:0 8px;font-family:var(--mono);font-size:11.5px;color:var(--amber);white-space:nowrap}
 .list{display:flex;flex-direction:column;gap:14px}
+.gstats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:0 0 14px}
+.gstats div{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.gstats b{display:block;font-family:var(--display);font-weight:800;font-size:clamp(20px,3vw,28px);line-height:1.1;color:var(--sign)}
+.gstats span{font-size:12.5px;color:var(--muted)}
+@media (max-width:600px){.gstats{grid-template-columns:1fr 1fr}}
+.rseg{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 16px}
+.rseg .chip{cursor:pointer;min-height:36px;padding:6px 14px;font:inherit;font-size:13px;border:1px solid var(--line)}
+.rseg .chip[aria-pressed="true"]{background:var(--sign);color:var(--sign-ink);border-color:var(--sign);font-weight:700}
+.rtop .type{font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;background:var(--sunk);color:var(--muted);padding:3px 8px;border-radius:99px;white-space:nowrap}
+.rtop{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:6px}
+.rstat{font-size:11.5px;font-weight:700;padding:3px 9px;border-radius:99px;white-space:nowrap}
+.rstat.open{background:color-mix(in srgb,var(--ok) 16%,transparent);color:var(--ok)}
+.rstat.full{background:color-mix(in srgb,var(--danger) 16%,transparent);color:var(--danger)}
+.dateblock .when{font-size:11px;font-weight:700;padding:4px 2px;border-top:1px solid var(--line);color:var(--amber)}
+.dateblock .when.now{background:var(--amber);color:#170800}
+.ride .meta a{color:var(--ink);text-decoration:underline;text-decoration-color:var(--sign);text-underline-offset:3px}
+.rstops{margin:0 0 12px}.rstops ol{list-style:none;margin:6px 0 0;padding:0 0 0 4px;display:flex;flex-direction:column;gap:2px}
+.rstops li{position:relative;padding:2px 0 2px 20px;font-size:14px;border:0}
+.rstops li::before{content:"";position:absolute;left:2px;top:9px;width:9px;height:9px;border-radius:50%;border:2px solid var(--amber);background:var(--surface)}
+.rstops li:not(:last-child)::after{content:"";position:absolute;left:7px;top:20px;bottom:-6px;border-left:2px dotted var(--amber);opacity:.6}
+.rstops li:last-child::before{background:var(--sign);border-color:var(--sign)}
+.spots{display:flex;align-items:center;gap:10px;margin-bottom:8px}
+.sbar{flex:1;max-width:220px;height:8px;border-radius:99px;background:var(--sunk);overflow:hidden}
+.sbar i{display:block;height:100%;background:linear-gradient(90deg,var(--amber),var(--sign))}
+.crew{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px}
+.crewm{display:flex;align-items:center;gap:8px;background:var(--sunk);border-radius:99px;padding:3px 12px 3px 3px;font-size:13px}
+.crewm .av{width:30px;height:30px;font-size:12px}
+.crewm b{font-weight:600}.crewm em{font-style:normal;font-size:11px;font-weight:700;color:var(--sign);margin-left:6px}
+.crewm em.ok{color:var(--ok)}
+.rreq{margin:0 0 12px}.rreq .chips{margin-top:6px}
+.chip.warn{border-color:var(--danger);color:var(--danger)}.hint.warn{color:var(--danger)}
+.rollcall{display:flex;flex-wrap:wrap;align-items:center;gap:10px;background:color-mix(in srgb,var(--amber) 12%,transparent);border:1px solid color-mix(in srgb,var(--amber) 45%,transparent);border-radius:10px;padding:10px 12px;margin:0 0 12px}
+.rchat{border:1px solid var(--line);border-radius:10px;margin:0 0 12px;background:var(--sunk)}
+.rchat summary{cursor:pointer;padding:10px 12px;font-weight:600;font-size:14px}
+.msgs{display:flex;flex-direction:column;gap:6px;padding:0 12px 10px;max-height:260px;overflow:auto}
+.msg{background:var(--surface);border-radius:10px 10px 10px 2px;padding:6px 10px;max-width:85%;align-self:flex-start;font-size:14px}
+.msg.me{align-self:flex-end;border-radius:10px 10px 2px 10px;background:color-mix(in srgb,var(--sign) 18%,var(--surface))}
+.msg b{display:block;font-size:12px;color:var(--sign)}.msg time{display:block;font-size:11px;color:var(--muted);text-align:right}
+.chatf{display:flex;gap:8px;padding:0 12px 12px}.chatf input{flex:1;min-width:0}
+.ractions{gap:8px;flex-wrap:wrap}.btn.sm{padding:5px 12px;font-size:13px;text-decoration:none}
+.rate{display:block}.stars{color:var(--amber);letter-spacing:1px}.stars i{font-style:normal;color:var(--line)}
+.star{background:none;border:0;padding:2px;font-size:18px;line-height:1;color:var(--line);cursor:pointer;min-width:28px;min-height:28px}
+.star.on{color:var(--amber)}
+.gearset{border:0;padding:0;margin:0 0 12px}.gearset legend{margin-bottom:6px}
+.field .chk,.chk{text-transform:none;letter-spacing:0;color:var(--ink);font-weight:500}
+/* road status */
+.rs{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:700;padding:3px 10px;border-radius:99px;white-space:nowrap;background:var(--sunk);color:var(--muted);border:1px solid var(--line)}
+.rs i{width:8px;height:8px;border-radius:50%;background:currentColor;flex:none}
+.rs-open{color:var(--ok);border-color:color-mix(in srgb,var(--ok) 50%,transparent)}
+.rs-caution,.rs-partial,.rs-check{color:var(--amber);border-color:color-mix(in srgb,var(--amber) 50%,transparent)}
+.rs-closed{color:var(--danger);border-color:color-mix(in srgb,var(--danger) 55%,transparent);background:color-mix(in srgb,var(--danger) 10%,var(--sunk))}
+.roadbox{background:var(--sunk);border:1px solid var(--line);border-radius:var(--r);padding:14px;display:flex;flex-direction:column;gap:12px}
+.rs-why{margin:0}
+.rs-why a,.rs-sig a,.rs-src a{color:var(--ink);text-decoration:underline;text-decoration-color:var(--sign);text-underline-offset:3px}
+.gmaps{display:flex;flex-wrap:wrap;gap:8px}.gmaps .btn{text-decoration:none}
+.gframe{position:relative;border-radius:12px;overflow:hidden;border:1px solid var(--line);height:260px;background:var(--surface)}
+.gframe iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.rs-sig{display:grid;gap:10px}.rs-sig p{margin:4px 0 0}
+.rsrep{display:flex;align-items:flex-start;gap:8px;margin-top:6px;font-size:14px}
+.rsf{display:flex;flex-direction:column;gap:8px}
+.rsf .chk{border:1px solid transparent}.rsf .chk:has(input:checked){border-color:currentColor}
+.rsadmin summary{cursor:pointer;font-size:13px;font-weight:600;color:var(--muted)}.rsadmin form{margin-top:8px}
+.rs-src ul{list-style:none;margin:6px 0 8px;padding:0;display:flex;flex-direction:column;gap:6px}
+.rs-src li{display:flex;flex-wrap:wrap;gap:2px 8px;font-size:14px}.rs-src li span{color:var(--muted);font-size:13px}
+.chk{display:inline-flex;align-items:center;gap:6px;font-size:13.5px;background:var(--sunk);border-radius:99px;padding:5px 12px;cursor:pointer}
 .sec-head{display:flex;align-items:end;gap:10px;flex-wrap:wrap;margin-bottom:14px}
 .sec-head h2{font-size:32px;flex:1;text-transform:uppercase}
 
@@ -307,9 +397,9 @@ dialog::backdrop{background:rgba(0,0,0,.7);backdrop-filter:blur(3px)}
 </div></header>
 
 <section class="hero" id="hero">
-  <canvas id="scene" aria-hidden="true"></canvas>
+  <video id="scene" autoplay muted loop playsinline preload="auto" aria-hidden="true" tabindex="-1"></video>
   <div class="scrim" aria-hidden="true"></div>
-  <div class="vbar"><span class="vcap"><i></i>Karakoram Highway · riding a Yamaha YBR 125</span>
+  <div class="vbar"><span class="vcap"><i></i>Mountain road ride · video via Pexels</span>
     <button class="vctl" id="vctl" type="button" aria-label="Pause the ride video" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path id="vico" d="M7 5h4v14H7zM13 5h4v14h-4z" fill="currentColor"/></svg></button></div>
   <div class="wrap">
     <div>
@@ -325,97 +415,26 @@ dialog::backdrop{background:rgba(0,0,0,.7);backdrop-filter:blur(3px)}
 <main><div class="wrap">
   <div id="notice"></div>
   <section id="view"></section>
+  <footer class="foot">Weather data by <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo.com</a> (CC BY 4.0), using worldwide WMO weather codes. Distances, altitudes and typical weather are approximate: check road and border status before riding.</footer>
 </div></main>
 
 <dialog id="dlg"><div id="dlgBody"></div></dialog>
 <div class="toast" id="toast" hidden></div>
 
 <script>
-/* Hero "ride video": a looping canvas scene of a rider on a YBR 125 along a northern mountain road */
+/* Hero ride video: real footage, muted loop, with play/pause; pauses off-screen and for reduced motion */
 (function(){
-  const cv=document.getElementById("scene");if(!cv||!cv.getContext)return;const ctx=cv.getContext("2d");
-  const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
-  let W=0,H=0,off=0,t=0,playing=!reduce,visible=true,last=0,raf=0;const dust=[];
-  const hash=n=>{const s=Math.sin(n*127.1+311.7)*43758.5453;return s-Math.floor(s)};
-  const noise=x=>{const i=Math.floor(x),f=x-i,u=f*f*(3-2*f);return hash(i)*(1-u)+hash(i+1)*u};
-  const fbm=(x,o)=>{let v=0,a=1,s=0,f=1;for(let k=0;k<o;k++){v+=noise(x*f+k*17)*a;s+=a;a*=.5;f*=2.05}return v/s};
-  function size(){const d=Math.min(2,window.devicePixelRatio||1);W=cv.clientWidth;H=cv.clientHeight;if(!W||!H)return;cv.width=Math.round(W*d);cv.height=Math.round(H*d);ctx.setTransform(d,0,0,d,0,0);draw()}
-  function range(o,base,amp,scale,col,snow,step){
-    const pts=[];for(let x=-step;x<=W+step;x+=step){const v=fbm((x+o)/scale,5);pts.push([x,base-Math.pow(v,1.6)*amp*1.5])}
-    ctx.beginPath();ctx.moveTo(-step,H);pts.forEach(p=>ctx.lineTo(p[0],p[1]));ctx.lineTo(W+step,H);ctx.closePath();ctx.fillStyle=col;ctx.fill();
-    if(snow){ctx.save();ctx.clip();const g=ctx.createLinearGradient(0,base-amp*1.2,0,base-amp*.2);g.addColorStop(0,"rgba(245,248,252,.95)");g.addColorStop(1,"rgba(200,214,230,.35)");ctx.fillStyle=g;
-      ctx.beginPath();ctx.moveTo(-step,0);for(let x=-step;x<=W+step;x+=step){ctx.lineTo(x,base-amp*snow+(noise((x+o)/22)-.5)*26)}ctx.lineTo(W+step,0);ctx.closePath();ctx.fill();
-      // light side shading
-      ctx.fillStyle="rgba(10,20,40,.18)";for(let i=1;i<pts.length;i++){if(pts[i][1]>pts[i-1][1]){ctx.beginPath();ctx.moveTo(pts[i-1][0],pts[i-1][1]);ctx.lineTo(pts[i][0],pts[i][1]);ctx.lineTo(pts[i][0],H);ctx.lineTo(pts[i-1][0],H);ctx.fill()}}
-      ctx.restore()}}
-  function sky(){const g=ctx.createLinearGradient(0,0,0,H*.75);g.addColorStop(0,"#0E1830");g.addColorStop(.45,"#3B4F78");g.addColorStop(.8,"#E58A55");g.addColorStop(1,"#F4B26B");ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
-    const sx=W*.78,sy=H*.36,r=Math.max(26,H*.07);const sg=ctx.createRadialGradient(sx,sy,0,sx,sy,r*5);sg.addColorStop(0,"rgba(255,214,150,.9)");sg.addColorStop(.2,"rgba(255,170,100,.35)");sg.addColorStop(1,"rgba(255,140,80,0)");
-    ctx.fillStyle=sg;ctx.fillRect(0,0,W,H);ctx.fillStyle="#FFE2B0";ctx.beginPath();ctx.arc(sx,sy,r,0,7);ctx.fill();
-    ctx.fillStyle="rgba(255,236,220,.18)";for(let i=0;i<5;i++){const cx=((i*W*.31-off*.02)%(W+400)+W+400)%(W+400)-200,cy=H*(.12+.07*(i%3));ctx.beginPath();ctx.ellipse(cx,cy,120+i*20,14+i*2,0,0,7);ctx.fill()}}
-  function road(){const ry=H*.83;ctx.fillStyle="#2A2F2A";ctx.fillRect(0,ry-6,W,8);ctx.fillStyle="#17191B";ctx.fillRect(0,ry,W,H-ry);
-    ctx.fillStyle="#F5C518";ctx.fillRect(0,ry+2,W,2);
-    const dash=46,gap=34,per=dash+gap,ly=ry+(H-ry)*.45;ctx.fillStyle="rgba(240,240,240,.85)";for(let x=-(off%per);x<W;x+=per)ctx.fillRect(x,ly,dash,3);
-    // KKH kilometre stones and guard posts
-    const sp=520;for(let x=-(off%sp);x<W+60;x+=sp){const n=Math.floor((x+off)/sp);const bx=x+20,by=ry-4;ctx.fillStyle="#E9E4D8";ctx.beginPath();ctx.moveTo(bx,by);ctx.lineTo(bx,by-26);ctx.quadraticCurveTo(bx+11,by-36,bx+22,by-26);ctx.lineTo(bx+22,by);ctx.fill();
-      ctx.fillStyle="#F5C518";ctx.fillRect(bx,by-30,22,8);ctx.fillStyle="#222";ctx.font="bold 7px monospace";ctx.textAlign="center";ctx.fillText("KKH",bx+11,by-14);ctx.fillText(String(400+(n%300)),bx+11,by-6)}
-    const gp=90;ctx.fillStyle="#C9CFD2";for(let x=-(off%gp);x<W;x+=gp){ctx.fillRect(x,ry-14,3,12)}ctx.fillRect(0,ry-12,W,2)}
-  function bike(){const s=Math.max(.75,Math.min(1.6,H/430));const ry=H*.83;const bx=W>860?W*.66:W*.6;const bob=Math.sin(t*13)*.8*s;const wr=21*s;
-    const rx=bx-37*s,fx=bx+40*s,wy=ry+(H-ry)*.42-wr*.1;const by=wy+bob;
-    // shadow
-    ctx.fillStyle="rgba(0,0,0,.45)";ctx.beginPath();ctx.ellipse(bx,wy+wr+2,62*s,6*s,0,0,7);ctx.fill();
-    // dust
-    if(playing&&Math.random()<.6)dust.push({x:rx-wr*.6,y:wy+wr*.7,vx:-(60+Math.random()*80),vy:-(10+Math.random()*25),r:2+Math.random()*4,a:.5});
-    for(let i=dust.length-1;i>=0;i--){const p=dust[i];ctx.fillStyle=`rgba(200,170,130,${p.a})`;ctx.beginPath();ctx.arc(p.x,p.y,p.r*s,0,7);ctx.fill()}
-    const wheel=(cx)=>{ctx.lineWidth=6*s;ctx.strokeStyle="#0D0D0D";ctx.beginPath();ctx.arc(cx,wy,wr,0,7);ctx.stroke();ctx.lineWidth=1.6*s;ctx.strokeStyle="#9AA3A8";ctx.beginPath();ctx.arc(cx,wy,wr*.72,0,7);ctx.stroke();
-      const ang=off/(wr);ctx.lineWidth=1*s;ctx.strokeStyle="#C4CBCF";for(let k=0;k<12;k++){const a=ang+k*Math.PI/6;ctx.beginPath();ctx.moveTo(cx,wy);ctx.lineTo(cx+Math.cos(a)*wr*.7,wy+Math.sin(a)*wr*.7);ctx.stroke()}
-      ctx.fillStyle="#555";ctx.beginPath();ctx.arc(cx,wy,3*s,0,7);ctx.fill()};
-    wheel(rx);wheel(fx);
-    ctx.save();ctx.translate(0,bob);ctx.lineCap="round";ctx.lineJoin="round";
-    // swingarm, fork
-    ctx.strokeStyle="#1A1A1A";ctx.lineWidth=4*s;ctx.beginPath();ctx.moveTo(rx,wy);ctx.lineTo(bx-6*s,wy-12*s);ctx.stroke();
-    ctx.strokeStyle="#B8C0C4";ctx.lineWidth=3.5*s;ctx.beginPath();ctx.moveTo(fx,wy);ctx.lineTo(bx+28*s,wy-44*s);ctx.stroke();
-    // engine
-    ctx.fillStyle="#5E676C";ctx.beginPath();ctx.roundRect?ctx.roundRect(bx-14*s,wy-26*s,26*s,20*s,4*s):ctx.rect(bx-14*s,wy-26*s,26*s,20*s);ctx.fill();
-    ctx.strokeStyle="#7F898E";ctx.lineWidth=1*s;for(let k=0;k<4;k++){ctx.beginPath();ctx.moveTo(bx-12*s,wy-23*s+k*4*s);ctx.lineTo(bx+10*s,wy-23*s+k*4*s);ctx.stroke()}
-    // exhaust
-    ctx.strokeStyle="#D7DDE0";ctx.lineWidth=4*s;ctx.beginPath();ctx.moveTo(bx+6*s,wy-8*s);ctx.lineTo(bx-10*s,wy-2*s);ctx.lineTo(rx-6*s,wy-10*s);ctx.stroke();
-    // frame + tank (red/black YBR style) + side panel + seat
-    ctx.strokeStyle="#111";ctx.lineWidth=3.5*s;ctx.beginPath();ctx.moveTo(bx+26*s,wy-42*s);ctx.lineTo(bx-4*s,wy-34*s);ctx.lineTo(rx+6*s,wy-34*s);ctx.stroke();
-    ctx.fillStyle="#C8102E";ctx.beginPath();ctx.moveTo(bx-6*s,wy-34*s);ctx.quadraticCurveTo(bx+4*s,wy-50*s,bx+24*s,wy-44*s);ctx.lineTo(bx+20*s,wy-34*s);ctx.closePath();ctx.fill();
-    ctx.fillStyle="#fff";ctx.fillRect(bx+2*s,wy-42*s,12*s,2*s);
-    ctx.fillStyle="#1B1B1B";ctx.beginPath();ctx.moveTo(rx+2*s,wy-36*s);ctx.quadraticCurveTo(bx-20*s,wy-44*s,bx-4*s,wy-38*s);ctx.lineTo(bx-6*s,wy-33*s);ctx.lineTo(rx+2*s,wy-32*s);ctx.fill();
-    ctx.fillStyle="#C8102E";ctx.beginPath();ctx.moveTo(rx-2*s,wy-34*s);ctx.lineTo(rx+14*s,wy-35*s);ctx.lineTo(rx+12*s,wy-29*s);ctx.lineTo(rx-1*s,wy-30*s);ctx.fill();
-    // headlight, handlebar
-    ctx.fillStyle="#E8E2C8";ctx.beginPath();ctx.arc(bx+33*s,wy-42*s,5*s,0,7);ctx.fill();ctx.fillStyle="rgba(255,240,190,.25)";ctx.beginPath();ctx.moveTo(bx+37*s,wy-44*s);ctx.lineTo(bx+130*s,wy-60*s);ctx.lineTo(bx+130*s,wy-14*s);ctx.closePath();ctx.fill();
-    ctx.strokeStyle="#222";ctx.lineWidth=2.5*s;ctx.beginPath();ctx.moveTo(bx+24*s,wy-48*s);ctx.lineTo(bx+20*s,wy-54*s);ctx.stroke();
-    // rider: leg, torso, arm, helmet
-    const lean=Math.sin(t*2)*1.2*s;
-    ctx.strokeStyle="#1F2A44";ctx.lineWidth=7*s;ctx.beginPath();ctx.moveTo(bx-14*s,wy-40*s);ctx.lineTo(bx+2*s,wy-28*s);ctx.lineTo(bx-2*s,wy-12*s);ctx.stroke();
-    ctx.fillStyle="#111";ctx.fillRect(bx-6*s,wy-14*s,10*s,5*s);
-    ctx.strokeStyle="#FF6B1A";ctx.lineWidth=11*s;ctx.beginPath();ctx.moveTo(bx-15*s,wy-44*s);ctx.lineTo(bx-2*s+lean,wy-68*s);ctx.stroke();
-    ctx.strokeStyle="#E05A12";ctx.lineWidth=5*s;ctx.beginPath();ctx.moveTo(bx-2*s+lean,wy-64*s);ctx.lineTo(bx+12*s,wy-56*s);ctx.lineTo(bx+20*s,wy-54*s);ctx.stroke();
-    ctx.fillStyle="#141414";ctx.beginPath();ctx.arc(bx+2*s+lean,wy-76*s,8.5*s,0,7);ctx.fill();
-    ctx.fillStyle="#3A6EA5";ctx.beginPath();ctx.moveTo(bx+4*s+lean,wy-79*s);ctx.lineTo(bx+11*s+lean,wy-77*s);ctx.lineTo(bx+9*s+lean,wy-72*s);ctx.lineTo(bx+3*s+lean,wy-73*s);ctx.fill();
-    // backpack scarf flutter
-    ctx.strokeStyle="#F5C518";ctx.lineWidth=2.5*s;ctx.beginPath();ctx.moveTo(bx-4*s+lean,wy-70*s);ctx.quadraticCurveTo(bx-18*s,wy-72*s+Math.sin(t*18)*3*s,bx-30*s,wy-68*s+Math.sin(t*14)*4*s);ctx.stroke();
-    ctx.restore()}
-  function draw(){if(!W)return;sky();
-    range(off*.04,H*.62,H*.44,230,"#5A6A86",.62,6);
-    range(off*.12+900,H*.7,H*.3,160,"#33405A",.82,6);
-    range(off*.35+2300,H*.8,H*.13,110,"#1C2430",0,8);
-    // haze
-    const hz=ctx.createLinearGradient(0,H*.55,0,H*.82);hz.addColorStop(0,"rgba(244,178,107,0)");hz.addColorStop(1,"rgba(244,178,107,.12)");ctx.fillStyle=hz;ctx.fillRect(0,H*.55,W,H*.27);
-    road();bike()}
-  function frame(ts){raf=0;const dt=Math.min(.05,(ts-(last||ts))/1000);last=ts;
-    if(playing&&visible){off+=dt*150;t+=dt;for(let i=dust.length-1;i>=0;i--){const p=dust[i];p.x+=p.vx*dt;p.y+=p.vy*dt;p.a-=dt*.8;if(p.a<=0)dust.splice(i,1)}draw();raf=requestAnimationFrame(frame)}}
-  function play(){if(!raf&&playing&&visible){last=0;raf=requestAnimationFrame(frame)}}
+  const v=document.getElementById("scene");if(!v)return;
+  v.src=(window.claude&&window.claude.use)?"/_blob/e667c363511ee6a6c54221b57f66b234":"media/ride.mp4";
+  const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;let want=!reduce,vis=true;
   const btn=document.getElementById("vctl"),ico=document.getElementById("vico");
-  function syncBtn(){ico.setAttribute("d",playing?"M7 5h4v14H7zM13 5h4v14h-4z":"M8 5v14l11-7z");btn.setAttribute("aria-label",playing?"Pause the ride video":"Play the ride video");btn.setAttribute("aria-pressed",String(!playing))}
-  btn.addEventListener("click",()=>{playing=!playing;syncBtn();play()});syncBtn();
-  if("IntersectionObserver" in window)new IntersectionObserver(es=>{visible=es[0].isIntersecting&&!document.hidden;play()}).observe(cv);
-  document.addEventListener("visibilitychange",()=>{visible=!document.hidden;play()});
-  if("ResizeObserver" in window)new ResizeObserver(size).observe(cv);else addEventListener("resize",size);
-  off=reduce?2600:0;t=0;size();play();
+  function sync(){const on=want&&vis&&!document.hidden;if(on){const p=v.play();if(p&&p.catch)p.catch(()=>{})}else v.pause();
+    ico.setAttribute("d",want?"M7 5h4v14H7zM13 5h4v14h-4z":"M8 5v14l11-7z");btn.setAttribute("aria-label",want?"Pause the ride video":"Play the ride video");btn.setAttribute("aria-pressed",String(!want))}
+  btn.addEventListener("click",()=>{want=!want;sync()});
+  v.addEventListener("loadeddata",()=>v.classList.add("ready"));
+  if(reduce)v.removeAttribute("autoplay");
+  if("IntersectionObserver" in window)new IntersectionObserver(es=>{vis=es[0].isIntersecting;sync()}).observe(v);
+  document.addEventListener("visibilitychange",sync);sync();
 })();
 </script>
 
@@ -469,6 +488,11 @@ const LEVELS=["Easy","Moderate","Hard"];
 const HL_TYPES=[["fuel","Fuel"],["food","Food & tea"],["view","Viewpoint"],["mechanic","Mechanic"],["stay","Stay"],["check","Checkpost"],["hazard","Hazard"]];
 ROUTES.forEach(r=>{r.km=r.wp[r.wp.length-1][1];r.gain=r.wp.reduce((s,p,i)=>i&&p[2]>r.wp[i-1][2]?s+p[2]-r.wp[i-1][2]:s,0);r.top=r.wp.reduce((a,p)=>p[2]>a[2]?p:a);if(!KM[r.to])KM[r.to]=r.km});
 const routeById=id=>ROUTES.find(r=>r.id===id);
+/* ---------- weather (Open-Meteo, worldwide WMO weather codes) ---------- */
+const WXN={"locs":{"isb":["Islamabad",33.69,73.06],"pir":["Pir Sohawa",33.77,73.1],"khanpur":["Khanpur Dam",33.82,72.93],"murree":["Murree",33.907,73.39],"nathia":["Nathia Gali",34.07,73.38],"kallar":["Kallar Kahar",32.78,72.7],"abbottabad":["Abbottabad",34.15,73.21],"balakot":["Balakot",34.55,73.35],"shogran":["Shogran",34.64,73.47],"muzaffarabad":["Muzaffarabad",34.37,73.47],"keran":["Keran",34.65,73.96],"naran":["Naran",34.91,73.65],"babusar":["Babusar Top",35.15,74.05],"besham":["Besham",34.93,72.87],"chilas":["Chilas",35.42,74.1],"fairy":["Fairy Meadows",35.38,74.58],"gilgit":["Gilgit",35.92,74.31],"karimabad":["Karimabad",36.32,74.66],"khunjerab":["Khunjerab Pass",36.85,75.42],"skardu":["Skardu",35.3,75.63],"kalam":["Kalam",35.49,72.58]},"norm":{"isb":[[17,6,17],[20,9,24],[23,12,32],[29,17,36],[34,22,30],[37,25,20],[33,24,68],[32,24,70],[32,23,36],[28,17,17],[23,12,10],[19,8,3]],"pir":[[14,4,17],[16,6,25],[20,10,39],[25,14,39],[30,19,37],[33,22,31],[29,21,76],[28,21,77],[28,20,41],[25,15,18],[20,10,8],[16,6,4]],"khanpur":[[15,7,11],[18,9,20],[22,13,34],[28,17,34],[33,22,30],[36,26,21],[32,25,63],[31,24,55],[31,23,29],[27,19,13],[21,13,9],[17,9,5]],"murree":[[7,-4,28],[8,-3,35],[12,1,47],[17,6,49],[21,10,51],[24,14,62],[22,15,87],[22,14,84],[21,12,44],[18,7,22],[14,2,13],[10,-1,5]],"nathia":[[6,-2,28],[7,-1,38],[11,3,62],[16,7,58],[20,11,49],[23,14,64],[22,14,85],[21,14,88],[21,13,59],[17,9,28],[13,5,18],[9,1,11]],"kallar":[[16,5,10],[20,8,26],[24,12,25],[29,17,29],[34,21,27],[37,25,18],[33,24,66],[32,24,74],[32,23,33],[29,18,14],[23,12,9],[19,8,4]],"abbottabad":[[13,4,24],[14,5,35],[18,9,56],[23,13,44],[27,17,37],[30,21,36],[28,21,74],[27,21,74],[27,19,41],[23,15,17],[19,11,13],[16,7,8]],"balakot":[[14,1,29],[16,2,35],[20,5,46],[25,10,43],[29,14,35],[33,18,28],[31,22,67],[30,21,61],[30,18,31],[26,11,14],[21,5,12],[17,2,9]],"shogran":[[4,-7,30],[4,-7,36],[8,-3,40],[13,1,49],[18,6,34],[22,10,57],[22,13,77],[21,12,72],[20,9,36],[16,3,19],[11,-2,13],[8,-5,11]],"muzaffarabad":[[16,4,31],[17,4,32],[22,8,44],[27,12,39],[31,17,34],[35,21,33],[34,24,63],[32,23,63],[33,21,29],[28,15,12],[23,9,16],[20,5,9]],"keran":[[8,-5,34],[8,-5,40],[11,-1,42],[16,3,43],[23,8,38],[26,14,37],[28,18,47],[28,17,40],[27,14,27],[21,7,23],[16,2,17],[12,-3,18]],"naran":[[2,-8,39],[3,-9,40],[6,-5,39],[10,0,44],[15,4,23],[21,10,59],[22,14,59],[22,13,59],[20,10,21],[15,4,18],[10,-2,12],[6,-7,17]],"babusar":[[-9,-19,37],[-8,-19,39],[-4,-14,43],[0,-10,47],[5,-4,37],[11,1,64],[14,5,74],[14,4,76],[11,1,64],[4,-6,43],[-1,-12,20],[-5,-18,23]],"besham":[[14,4,28],[15,5,33],[20,9,35],[25,12,43],[29,17,18],[34,21,23],[33,23,51],[32,23,52],[32,21,19],[27,15,18],[22,9,11],[18,5,9]],"chilas":[[10,3,20],[10,3,22],[17,7,27],[23,12,36],[29,18,19],[34,23,13],[36,25,27],[36,25,20],[33,22,13],[24,15,16],[19,9,10],[13,5,8]],"fairy":[[-3,-10,26],[-3,-10,26],[0,-6,38],[5,-2,48],[11,3,48],[16,8,63],[19,11,75],[19,11,70],[16,8,66],[9,1,42],[4,-3,13],[0,-8,17]],"gilgit":[[9,1,33],[9,2,39],[12,5,40],[17,9,44],[25,14,35],[30,19,26],[33,22,35],[33,23,32],[29,19,36],[22,12,31],[17,8,18],[12,2,16]],"karimabad":[[0,-6,38],[1,-5,44],[5,-2,49],[8,1,46],[12,5,32],[20,10,41],[25,15,46],[26,15,38],[22,11,32],[12,2,32],[7,-2,24],[3,-6,27]],"khunjerab":[[-17,-28,28],[-16,-26,26],[-12,-23,28],[-7,-18,24],[-3,-13,23],[2,-7,40],[7,-2,54],[8,-2,58],[4,-6,21],[-5,-17,24],[-10,-23,13],[-14,-27,13]],"skardu":[[2,-5,35],[3,-3,39],[6,-1,42],[10,2,40],[17,7,34],[23,13,41],[27,18,53],[28,18,37],[23,14,33],[14,6,26],[9,1,13],[4,-4,24]],"kalam":[[4,-10,45],[5,-9,60],[9,-4,53],[14,1,50],[18,5,29],[24,11,42],[27,16,67],[26,16,57],[24,12,49],[17,5,42],[12,-4,27],[7,-10,22]]}};
+const WX_STOP={"Faisal Mosque":"isb","Islamabad":"isb","Islamabad (G-11)":"isb","Islamabad (Zero Point)":"isb","Daman-e-Koh turn":"isb","Bhara Kahu":"isb","Rawat":"isb","Margalla Road":"pir","Pir Sohawa":"pir","Taxila":"khanpur","Khanpur Dam":"khanpur","Satra Meel":"murree","Company Bagh":"murree","Murree Mall Road":"murree","Murree":"murree","Khaira Gali":"nathia","Dunga Gali":"nathia","Nathia Gali":"nathia","Mandra":"kallar","Chakwal":"kallar","Kallar Kahar":"kallar","Kohala Bridge":"muzaffarabad","Muzaffarabad":"muzaffarabad","Keran":"keran","Abbottabad":"abbottabad","Mansehra":"abbottabad","Balakot":"balakot","Kaghan":"naran","Naran":"naran","Lulusar Lake":"babusar","Babusar Top":"babusar","Besham":"besham","Dasu":"besham","Chilas":"chilas","Raikot Bridge":"chilas","Jaglot":"chilas","Gilgit":"gilgit","Karimabad":"karimabad","Attabad Lake":"karimabad","Passu":"karimabad","Sost":"karimabad","Khunjerab Pass":"khunjerab","Shengus":"skardu","Skardu":"skardu"};
+const WX_DEST={"Pir Sohawa":"pir","Khanpur Dam":"khanpur","Murree":"murree","Nathia Gali":"nathia","Ayubia":"nathia","Kallar Kahar":"kallar","Shogran":"shogran","Keran, Neelum":"keran","Naran":"naran","Kalam, Swat":"kalam","Babusar Top":"babusar","Fairy Meadows (Raikot)":"fairy","Hunza (Karimabad)":"karimabad","Skardu":"skardu","Khunjerab Pass":"khunjerab"};
+const WX={f:null,live:false};
 const GENDERS=["Male","Female","Prefer not to say"];
 const BLOOD=["A+","A-","B+","B-","AB+","AB-","O+","O-","Don't know"];
 const LICCAT=["Motorcycle","Motorcycle + Car","Learner permit"];
@@ -514,7 +538,7 @@ function resizePhoto(file){return new Promise((res,rej)=>{
  SAMPLE["sample-1"].dates=pick([5,6,12,13,14,26,27]);SAMPLE["sample-2"].dates=pick([5,6,19,20]);SAMPLE["sample-3"].dates=pick([12,13,14,15,26]);SAMPLE["sample-4"].dates=pick([6,20,27]);})();
 
 const S={riders:{},rides:[],uid:null,db:null,live:false,loading:true,error:"",readOnly:false,demo:false,
-  verified:{},myVerify:null,vdraft:null,canEdit:false,gender:"",editId:null,editVerify:null,highlights:[],rdiff:"",rdays:"",openRoute:null,
+  verified:{},myVerify:null,vdraft:null,canEdit:false,gender:"",editId:null,editVerify:null,highlights:[],reports:[],roads:null,rf:"",chatOpen:new Set(),rdiff:"",rdays:"",openRoute:null,
   tab:"riders",q:"",type:"",date:"",shared:false,calMonth:null,selDate:null,draft:null,pMonth:null};
 {const n=new Date();S.calMonth=new Date(n.getFullYear(),n.getMonth(),1);S.pMonth=new Date(n.getFullYear(),n.getMonth(),1);}
 
@@ -530,7 +554,7 @@ function renderStats(){
   const rs=allRiders();const ids=Object.keys(rs);
   const now=new Date();const wk=[];for(let i=0;i<7;i++){const d=new Date(now);d.setDate(d.getDate()+i);wk.push(ds(d))}
   const freeWeek=ids.filter(id=>future(rs[id].dates).some(d=>wk.includes(d))).length;
-  const up=S.rides.filter(r=>r.date>=TODAY).length;
+  const up=allRides().filter(r=>r.date>=TODAY).length;
   const odo=n=>String(Math.min(n,999)).padStart(3,"0").split("").map(c=>`<i>${c}</i>`).join("");
   const pct=ids.length?Math.round(freeWeek/ids.length*100):0;
   $("#stats").innerHTML=`<div class="tile gauge"><div class="ring" style="--p:${pct}"><b>${freeWeek}</b><span>/${ids.length}</span></div><div><div class="g-l">Free to ride</div><div class="hint">in the next 7 days</div></div></div>
@@ -557,7 +581,7 @@ function riderCard(id,r){
   const dates=future(r.dates);const show=dates.slice(0,5);
   const sample=id.startsWith("sample-");
   return `<article class="card${ov.length?" matched":""}">
-    <div class="cover"><span class="row" style="gap:6px"><span class="type">${esc(r.bike?.type||"Bike")}</span>${r.level?`<span class="type">${esc(r.level)} routes</span>`:""}${(()=>{const n=S.rides.filter(x=>x.date<TODAY&&(x.riders||[]).includes(id)).length;return n?`<span class="type">${n} club ride${n>1?"s":""}</span>`:""})()}</span>${ov.length?`<span class="match-pill">${ov.length} date match</span>`:""}</div>
+    <div class="cover"><span class="row" style="gap:6px"><span class="type">${esc(r.bike?.type||"Bike")}</span>${r.level?`<span class="type">${esc(r.level)} routes</span>`:""}${(()=>{const n=allRides().filter(x=>x.date<TODAY&&(x.riders||[]).includes(id)).length;return n?`<span class="type">${n} club ride${n>1?"s":""}</span>`:""})()}</span>${ov.length?`<span class="match-pill">${ov.length} date match</span>`:""}</div>
     <div class="who">${av(id,r.name)}<div style="min-width:0"><h3>${esc(r.name||"Rider")}${sample?'<span class="sample-tag">sample</span>':""}${id===S.uid?'<span class="sample-tag" style="color:var(--ok);border-color:var(--ok)">you</span>':""}${r.managed?'<span class="sample-tag" style="color:var(--muted);border-color:var(--line)">listed by admin</span>':""}</h3><small>${r.gender&&r.gender!=="Prefer not to say"?esc(r.gender)+" · ":""}${esc(r.area||"Islamabad")} · ${Number(r.years)||0} yrs riding</small></div></div>
     ${badges(id,r)}
     <div class="plate"><div class="cc">${Number(r.bike?.cc)||"—"}</div><div class="bk"><b>${esc((r.bike?.make||"")+" "+(r.bike?.model||""))}</b><span>${esc(r.bike?.type||"Bike")}${(r.dest||[]).length?" · wants "+esc(r.dest.slice(0,2).join(", ")):""}</span></div></div>
@@ -607,7 +631,8 @@ function renderCalendar(){
   const cells=monthCells(m).map(d=>{const k=ds(d);const n=(c[k]||[]).length;const out=d.getMonth()!==m.getMonth();const past=k<TODAY;
     const heat=n?Math.round(18+70*n/max):0;
     const cls=["day",n?"has":"",heat>50?"hot":"",mine.has(k)?"mine":"",S.selDate===k?"sel":"",past?"past":"",out?"out":"",k===TODAY?"today":""].join(" ");
-    return `<button class="${cls}" style="--heat:${heat}" data-act="day" data-d="${k}"${past||out?" disabled":""} aria-label="${nice(k)}, ${n} riders free"><span class="n">${d.getDate()}</span><span class="c">${n?n+" free":""}</span></button>`}).join("");
+    const x=!past&&!out?wxDay("isb",k):null;
+    return `<button class="${cls}" style="--heat:${heat}" data-act="day" data-d="${k}"${past||out?" disabled":""} aria-label="${nice(k)}, ${n} riders free${x?", Islamabad "+WX_LABEL[wxKind(x.c)]+" "+x.hi+" degrees":""}"><span class="dtop"><span class="n">${d.getDate()}</span>${x?`<span class="dwx${x.kind==="t"?" typ":""}${wxWarn(x).length?" warn":""}">${wxIcon(x.c,14)}${x.hi}°</span>`:""}</span><span class="c">${n?n+" free":""}</span></button>`}).join("");
   const sel=S.selDate;const list=sel?(c[sel]||[]):[];
   $("#view").innerHTML=`<div class="cal-layout">
    <div class="cal">
@@ -618,37 +643,98 @@ function renderCalendar(){
    </div>
    <div class="side">${sel?`<h2>${nice(sel)}</h2><p class="sub">${list.length} rider${list.length===1?"":"s"} free this day</p>
      <div class="mini">${list.map(id=>{const r=rs[id];return `<button class="mini-item" data-act="view" data-id="${esc(id)}">${av(id,r.name)}<div><b>${esc(r.name||"Rider")}${id===S.uid?" (you)":""}</b><span>${esc((r.bike?.make||"")+" "+(r.bike?.model||""))} · ${esc(r.area||"")}</span></div></button>`}).join("")||`<p class="hint">Nobody has marked this day yet.</p>`}</div>
-     <div class="row" style="margin-top:14px"><button class="btn primary" data-act="plan" data-d="${sel}">Plan a ride on ${short(sel)}</button></div>`
+     <div class="row" style="margin-top:14px"><button class="btn primary" data-act="plan" data-d="${sel}">Plan a ride on ${short(sel)}</button></div>
+     <div class="wxbox" style="margin-top:18px"><div class="lbl" style="margin-bottom:8px">Weather on ${nice(sel)}</div><div class="wxrows">${[["Islamabad","isb"],["Murree","murree"],["Nathia Gali","nathia"],["Naran","naran"],["Babusar Top","babusar"],["Hunza (Karimabad)","karimabad"],["Skardu","skardu"],["Khunjerab Pass","khunjerab"]].map(([n,l])=>wxRow(n,l,sel)).join("")}</div><p class="hint" style="margin-top:8px">${wxStamp()}</p></div>`
    :`<h2>Pick a day</h2><p class="sub">Darker days have more riders free. Tap one to see who's available and start a group ride.</p>
      ${Object.keys(c).length?`<div class="lbl" style="margin:14px 0 8px">Busiest upcoming days</div><div class="mini">${Object.entries(c).sort((a,b)=>b[1].length-a[1].length||a[0].localeCompare(b[0])).slice(0,5).map(([d,a])=>`<button class="mini-item" data-act="day" data-d="${d}"><div><b>${nice(d)}</b><span>${a.length} rider${a.length>1?"s":""} free</span></div></button>`).join("")}</div>`:`<div class="empty" style="margin-top:12px"><p>No availability posted yet. Add your dates in My profile.</p></div>`}`}
    </div></div>`;
 }
 
 /* ---------- rides tab ---------- */
-function names(ids){const rs=allRiders();return (ids||[]).map(id=>rs[id]?.name||"Rider")}
+const RIDE_KIND=["Day ride","Breakfast run","Overnight tour","Multi-day tour","Night ride","Training ride","Charity ride"];
+const PACE={Relaxed:"Sightseeing pace, frequent stops",Steady:"Highway pace, regroup at every turn-off",Spirited:"Experienced riders, fewer stops"};
+const GEAR=["Full-face helmet","Riding jacket","Gloves","Riding boots","Rain gear","Warm layers","Tyre repair kit","First-aid kit"];
+const SAMPLE_RIDES=(()=>{const at=o=>{const d=new Date();d.setDate(d.getDate()+o);return ds(d)};const now=Date.now();return[
+ {_id:"sample-ride-1",sample:true,title:"Sunrise run to Pir Sohawa",dest:"Pir Sohawa",routeId:"pir-sohawa",date:at(5),time:"6:00 AM",back:"10:00 AM",meet:"Faisal Mosque parking",kind:"Breakfast run",pace:"Relaxed",level:"Easy",max:8,minCc:70,gear:["Full-face helmet","Gloves"],stops:["Daman-e-Koh turn-off","Monal viewpoint"],cost:500,organizer:"sample-2",sweep:"sample-4",riders:["sample-2","sample-4","sample-1"],waitlist:[],
+  chat:[{by:"sample-2",at:now-18e6,t:"Breakfast at the top, bring cash for parathas."},{by:"sample-4",at:now-72e5,t:"I'll ride sweep. Headlights on, it's dark until about 6:40."}]},
+ {_id:"sample-ride-2",sample:true,title:"Salt Range weekend",dest:"Kallar Kahar",routeId:"kallar-kahar",date:at(12),time:"5:30 AM",back:"next day, 6 PM",meet:"Rawat T-Chowk fuel station",kind:"Overnight tour",pace:"Steady",level:"Easy",max:4,minCc:125,gear:["Full-face helmet","Riding jacket","Gloves","Riding boots","Tyre repair kit"],stops:["Chakwal fuel stop","Kallar Kahar lake","Khewra salt mine"],cost:6000,organizer:"sample-1",sweep:"sample-3",riders:["sample-1","sample-3","sample-2","sample-4"],waitlist:[],
+  chat:[{by:"sample-1",at:now-864e5,t:"Two rooms booked at the lake. Bring a lock for the bikes."}]},
+ {_id:"sample-ride-3",sample:true,title:"Khanpur Lake loop",dest:"Khanpur Dam",routeId:"khanpur",date:at(-6),time:"7:00 AM",meet:"Golra Morr",kind:"Day ride",pace:"Relaxed",level:"Easy",organizer:"sample-3",riders:["sample-3","sample-1","sample-4"],ratings:{"sample-1":5,"sample-4":4}}]})();
+function allRides(){return S.demo?[...SAMPLE_RIDES,...S.rides]:S.rides}
+const rideKm=r=>routeById(r.routeId)?.km||KM[r.dest]||0;
+function rideIn(d){const n=Math.round((parse(d)-parse(TODAY))/864e5);if(n===0)return"Today";if(n===1)return"Tomorrow";if(n<7)return"In "+n+" days";const w=Math.floor(n/7);return"In "+w+" week"+(w>1?"s":"")}
+function ago(t){const m=Math.round((Date.now()-t)/6e4);return m<1?"now":m<60?m+" min":m<1440?Math.round(m/60)+" h":Math.round(m/1440)+" d"}
+const gmap=q=>"https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(q+", Pakistan");
+function rideText(r){const rt=routeById(r.routeId);return `${r.title||r.dest} · Margalla Riders\n${nice(r.date)}${r.time?", rolling out "+r.time:""}\nMeet: ${r.meet||"to be shared"}\n${rt?rt.name+" · "+rt.km+" km · "+rt.diff:r.dest}${r.pace?"\nPace: "+r.pace:""}\nRiders: ${(r.riders||[]).length}${r.max?" of "+r.max:""}${r.gear?.length?"\nBring: "+r.gear.join(", "):""}\nJoin on ${LIVE_URL}`}
+function calLink(r){const a=r.date.replace(/-/g,"");const d=parse(r.date);d.setDate(d.getDate()+(routeById(r.routeId)?.days||1));
+  return "https://calendar.google.com/calendar/render?action=TEMPLATE&text="+encodeURIComponent(r.title||r.dest)+"&dates="+a+"/"+ds(d).replace(/-/g,"")+"&location="+encodeURIComponent(r.meet||"Islamabad")+"&details="+encodeURIComponent(rideText(r))}
+function dirLink(r){const rt=routeById(r.routeId);return "https://www.google.com/maps/dir/?api=1&origin="+encodeURIComponent((r.meet||"Islamabad")+", Pakistan")+"&destination="+encodeURIComponent((rt?rt.to:r.dest)+", Pakistan")}
+function stars(n){n=Math.round(n||0);return `<span class="stars" aria-label="${n} out of 5">${"★".repeat(n)}<i>${"★".repeat(5-n)}</i></span>`}
+function rideCard(r){
+  const d=parse(r.date),rs=allRiders(),riders=r.riders||[],wl=r.waitlist||[],max=Number(r.max)||0,ci=r.checkin||[];
+  const joined=!!S.uid&&riders.includes(S.uid),waiting=!!S.uid&&wl.includes(S.uid),org=r.organizer===S.uid,full=max>0&&riders.length>=max,isToday=r.date===TODAY;
+  const rt=routeById(r.routeId),km=rideKm(r),dis=r.sample||(S.live&&!S.readOnly)?"":" disabled",rid=esc(r._id);
+  const nm=id=>esc(rs[id]?.name||"Rider");const inv=(r.invited||[]).filter(x=>!riders.includes(x));
+  const myCc=Number(me()?.bike?.cc)||0,ccLow=r.minCc&&myCc&&myCc<r.minCc;
+  const left=max-riders.length;
+  const status=full?`<span class="rstat full">Full${wl.length?" · "+wl.length+" waiting":""}</span>`:max?`<span class="rstat open">${left} spot${left>1?"s":""} left</span>`:`<span class="rstat open">Open ride</span>`;
+  const pts=rt?[["Islamabad","isb"],[rt.top[0],WX_STOP[rt.top[0]]],[rt.to,WX_STOP[rt.wp[rt.wp.length-1][0]]||WX_DEST[rt.to]]]:[["Islamabad","isb"],[r.dest,WX_DEST[r.dest]]];
+  const seen=new Set();const wrows=pts.filter(([n,l])=>l&&!seen.has(l)&&seen.add(l));
+  const chat=r.chat||[];
+  let act="";
+  if(waiting)act=`<button class="btn" data-act="leave" data-id="${rid}">Leave waitlist</button><span class="hint">You're #${wl.indexOf(S.uid)+1} on the waitlist</span>`;
+  else if(!joined)act=`<button class="btn primary" data-act="join" data-id="${rid}"${dis}>${full?"Join waitlist":"Join this ride"}</button>`;
+  else if(!org)act=`<button class="btn" data-act="leave" data-id="${rid}">Leave ride</button>`;
+  if(joined&&!org&&!r.sweep)act+=`<button class="btn ghost" data-act="sweep" data-id="${rid}">I'll ride sweep</button>`;
+  if(r.sweep&&r.sweep===S.uid)act+=`<button class="btn ghost" data-act="unsweep" data-id="${rid}">Stop riding sweep</button>`;
+  if(org)act+=`<button class="btn danger ghost" data-act="cancel" data-id="${rid}">Cancel ride</button>`;
+  return `<article class="ride" id="ride-${rid}"><div class="dateblock"><div class="m">${MON[d.getMonth()].toUpperCase()}</div><div class="d">${d.getDate()}</div><div class="w">${WD[d.getDay()]}</div><div class="when${isToday?" now":""}">${rideIn(r.date)}</div></div>
+   <div style="min-width:0">
+    <div class="rtop">${status}${rt&&roadStatus(rt,r.date).kind!=="none"?rsPill(rt,r.date,"Road:"):""}${r.kind?`<span class="type">${esc(r.kind)}</span>`:""}${r.pace?`<span class="type" title="${esc(PACE[r.pace]||"")}">${esc(r.pace)} pace</span>`:""}${r.level?`<span class="type">${esc(r.level)} level</span>`:""}${r.sample?`<span class="type">Sample</span>`:""}</div>
+    <h3>${esc(r.title||r.dest)}</h3>
+    <div class="meta">${r.meet?`<a href="${gmap(r.meet)}" target="_blank" rel="noopener">Meet: ${esc(r.meet)}</a>`:`<span>Meeting point to be shared</span>`}${r.time?`<span>Rolls out ${esc(r.time)}</span>`:""}${r.back?`<span>Back ${esc(r.back)}</span>`:""}${r.cost?`<span>~Rs ${Number(r.cost).toLocaleString()} per rider</span>`:""}</div>
+    <div class="route"><span class="pin">${esc(r.meet?"Meet":"ISB")}</span><span class="line"><span>${km?`~${km} km · ~${rideTime(km)}`:"route TBD"}</span></span><span class="pin end">${esc(r.dest)}</span></div>
+    ${rt?`<div class="ride-rt"><button class="rhead mini-elev" data-act="route" data-id="${rt.id}" aria-label="View route ${esc(rt.name)}">${elevSvg(rt,false)}</button><div class="row" style="gap:8px">${diffPill(rt.diff)}<span class="hint">↑${(Math.round(rt.gain/100)*100).toLocaleString()} m · top ${rt.top[2].toLocaleString()} m${rt.days>1?" · "+rt.days+" days":""}</span><button class="btn ghost" style="padding:3px 10px;font-size:12.5px" data-act="route" data-id="${rt.id}">Route details</button></div></div>`:""}
+    ${r.stops?.length?`<div class="rstops"><span class="lbl">Regroup stops</span><ol><li>${esc(r.meet||"Start")}</li>${r.stops.map(s=>`<li>${esc(s)}</li>`).join("")}<li>${esc(r.dest)}</li></ol></div>`:""}
+    ${wrows.length?`<div class="wxbox" style="margin:0 0 12px"><div class="lbl" style="margin-bottom:6px">Ride-day weather</div><div class="wxrows">${wrows.map(([n,l])=>wxRow(n,l,r.date)).join("")}</div></div>`:""}
+    ${r.notes?`<p>${esc(r.notes)}</p>`:""}
+    <div class="spots"><span class="lbl">${riders.length}${max?" of "+max:""} riding</span>${max?`<span class="sbar"><i style="width:${Math.min(100,riders.length/max*100)}%"></i></span>`:""}</div>
+    <div class="crew">${riders.map(id=>`<span class="crewm">${av(id,rs[id]?.name)}<span><b>${nm(id)}</b>${id===r.organizer?"<em>Lead</em>":id===r.sweep?"<em>Sweep</em>":""}${isToday&&ci.includes(id)?`<em class="ok">At meeting point</em>`:""}</span></span>`).join("")}</div>
+    ${wl.length?`<div class="hint" style="margin-bottom:8px">Waitlist: ${wl.map(nm).join(", ")}</div>`:""}
+    ${inv.length?`<div class="hint" style="margin-bottom:8px">Invited: ${esc(names(inv).join(", "))}</div>`:""}
+    ${(r.gear?.length||r.minCc)?`<div class="rreq"><span class="lbl">Required</span><div class="chips">${r.minCc?`<span class="chip${ccLow?" warn":""}">${Number(r.minCc)} cc or more</span>`:""}${(r.gear||[]).map(g=>`<span class="chip">${esc(g)}</span>`).join("")}</div>${ccLow?`<p class="hint warn">Your ${myCc} cc bike is below this ride's minimum. Ask the lead before joining.</p>`:""}</div>`:""}
+    ${isToday?`<div class="rollcall"><b>Roll call: ${ci.filter(x=>riders.includes(x)).length} of ${riders.length} at the meeting point</b>${joined?(ci.includes(S.uid)?`<span class="badge ok">You're checked in</span>`:`<button class="btn amber" data-act="checkin" data-id="${rid}">I'm at the meeting point</button>`):""}</div>`:""}
+    <details class="rchat" data-id="${rid}"${S.chatOpen.has(r._id)?" open":""}><summary>Ride chat${chat.length?` · ${chat.length} message${chat.length>1?"s":""}`:""}</summary>
+     <div class="msgs">${chat.length?chat.slice(-30).map(m=>`<div class="msg${m.by===S.uid?" me":""}"><b>${nm(m.by)}</b><span>${esc(m.t)}</span><time>${ago(m.at)}</time></div>`).join(""):`<p class="hint">No messages yet. Sort out fuel stops, gear and timing here.</p>`}</div>
+     ${joined||waiting?`<form class="chatf" data-id="${rid}"><input type="text" maxlength="200" placeholder="Message the group" aria-label="Message the group"><button class="btn primary"${dis}>Send</button></form>`:`<p class="hint">Join the ride to post in the chat.</p>`}</details>
+    <div class="row ractions">${act}<span class="spacer"></span>
+     <button class="btn ghost sm" data-act="rcopy" data-id="${rid}">Copy details</button>
+     <a class="btn ghost sm" href="https://wa.me/?text=${encodeURIComponent(rideText(r))}" target="_blank" rel="noopener">WhatsApp</a>
+     <a class="btn ghost sm" href="${calLink(r)}" target="_blank" rel="noopener">Add to calendar</a>
+     <a class="btn ghost sm" href="${dirLink(r)}" target="_blank" rel="noopener">Directions</a></div>
+   </div></article>`}
 function renderRides(){
-  const up=S.rides.filter(r=>r.date>=TODAY).sort((a,b)=>a.date.localeCompare(b.date));
-  const body=up.length?`<div class="list">${up.map(r=>{const d=parse(r.date);const joined=S.uid&&(r.riders||[]).includes(S.uid);const org=r.organizer===S.uid;
-    const inv=(r.invited||[]).filter(x=>!(r.riders||[]).includes(x));
-    return `<article class="ride"><div class="dateblock"><div class="m">${MON[d.getMonth()].toUpperCase()}</div><div class="d">${d.getDate()}</div><div class="w">${WD[d.getDay()]}</div></div>
-     <div style="min-width:0"><h3>${esc(r.title||r.dest)}</h3>
-      <div class="meta">${r.meet?`<span>Meet: ${esc(r.meet)}${r.time?" at "+esc(r.time):""}</span>`:`<span>Meeting point to be shared</span>`}</div>
-      ${(()=>{const rt=routeById(r.routeId);const km=rt?rt.km:KM[r.dest];
-        return `<div class="route"><span class="pin">ISB</span><span class="line"><span>${km?`~${km} km · ~${rideTime(km)}`:"route TBD"}</span></span><span class="pin end">${esc(r.dest)}</span></div>
-        ${rt?`<div class="ride-rt"><button class="rhead mini-elev" data-act="route" data-id="${rt.id}" aria-label="View route ${esc(rt.name)}">${elevSvg(rt,false)}</button><div class="row" style="gap:8px">${diffPill(rt.diff)}<span class="hint">↑${(Math.round(rt.gain/100)*100).toLocaleString()} m · top ${rt.top[2].toLocaleString()} m${rt.days>1?" · "+rt.days+" days":""}</span><button class="btn ghost" style="padding:3px 10px;font-size:12.5px" data-act="route" data-id="${rt.id}">Route details</button></div></div>`:""}`})()}
-      ${r.notes?`<p>${esc(r.notes)}</p>`:""}
-      <div class="lbl" style="margin-bottom:6px">${(r.riders||[]).length} going</div>
-      <div class="chips" style="margin-bottom:${inv.length?6:12}px">${(r.riders||[]).map(id=>`<span class="chip">${esc(allRiders()[id]?.name||"Rider")}${id===r.organizer?" · lead":""}</span>`).join("")}</div>
-      ${inv.length?`<div class="hint" style="margin-bottom:12px">Invited: ${esc(names(inv).join(", "))}</div>`:""}
-      <div class="row">${joined?(org?"":`<button class="btn" data-act="leave" data-id="${esc(r._id)}">Leave ride</button>`):`<button class="btn primary" data-act="join" data-id="${esc(r._id)}"${S.live&&!S.readOnly?"":" disabled"}>Join this ride</button>`}${org?`<button class="btn danger ghost" data-act="cancel" data-id="${esc(r._id)}">Cancel ride</button>`:""}</div>
-     </div></article>`}).join("")}</div>`
+  const rides=allRides();
+  const all=rides.filter(r=>r.date>=TODAY).sort((a,b)=>a.date.localeCompare(b.date));
+  const wkEnd=(()=>{const d=new Date();d.setDate(d.getDate()+7);return ds(d)})();
+  const F={"":["All",()=>true],open:["Spots open",r=>!r.max||(r.riders||[]).length<r.max],joined:["I'm riding",r=>S.uid&&((r.riders||[]).includes(S.uid)||(r.waitlist||[]).includes(S.uid))],hosting:["I'm leading",r=>r.organizer===S.uid],weekend:["This weekend",r=>r.date<=wkEnd&&[0,6].includes(parse(r.date).getDay())],tours:["Tours",r=>/tour/i.test(r.kind||"")||(routeById(r.routeId)?.days||1)>1]};
+  const up=all.filter(F[S.rf]?.[1]||F[""][1]);
+  const going=new Set(all.flatMap(r=>r.riders||[])).size,kmPlan=all.reduce((s,r)=>s+rideKm(r)*2,0);
+  const mine=all.find(r=>S.uid&&(r.riders||[]).includes(S.uid));
+  const stats=`<div class="gstats"><div><b>${all.length}</b><span>rides coming up</span></div><div><b>${going}</b><span>riders signed up</span></div><div><b>${kmPlan.toLocaleString()}</b><span>km planned (return)</span></div><div><b>${mine?esc(short(mine.date)):"–"}</b><span>${mine?"your next ride":"no ride joined yet"}</span></div></div>`;
+  const seg=`<div class="rseg" role="group" aria-label="Filter rides">${Object.entries(F).map(([k,[l]])=>`<button class="chip" data-act="rfilter" data-v="${k}" aria-pressed="${S.rf===k}">${l}</button>`).join("")}</div>`;
+  const body=up.length?`<div class="list">${up.map(rideCard).join("")}</div>`
+    :all.length?`<div class="empty"><h3>No rides match this filter</h3><button class="btn" data-act="rfilter" data-v="">Show all rides</button></div>`
     :`<div class="empty"><h3>No group rides planned yet</h3><p>Pick a date when other riders are free and put a ride up. Anyone can join.</p><button class="btn primary" data-act="plan">Plan a ride</button></div>`;
-  const past=S.rides.filter(r=>r.date<TODAY).sort((a,b)=>b.date.localeCompare(a.date)).slice(0,20);
-  const totalKm=past.reduce((s,r)=>s+((routeById(r.routeId)?.km||KM[r.dest]||0)*2)*(r.riders||[]).length,0);
+  const past=rides.filter(r=>r.date<TODAY).sort((a,b)=>b.date.localeCompare(a.date)).slice(0,20);
+  const totalKm=past.reduce((s,r)=>s+rideKm(r)*2*(r.riders||[]).length,0);
   const log=past.length?`<div class="sec-head" style="margin-top:34px"><h2>Ride log</h2><span class="hint">${past.length} past ride${past.length>1?"s":""} · ~${totalKm.toLocaleString()} km ridden together (return trips)</span></div>
-    <div class="mini">${past.map(r=>`<div class="mini-item" style="cursor:default"><div class="dateblock" style="width:52px"><div class="m">${MON[parse(r.date).getMonth()].toUpperCase()}</div><div class="d" style="font-size:22px">${parse(r.date).getDate()}</div></div><div><b>${esc(r.title||r.dest)}</b><span>${esc(r.dest)} · ${(r.riders||[]).length} rode · ${esc(names(r.riders).slice(0,4).join(", "))}${(r.riders||[]).length>4?"…":""}</span></div>${r.routeId?`<button class="btn ghost" style="padding:3px 10px;font-size:12.5px" data-act="route" data-id="${esc(r.routeId)}">Route</button>`:""}</div>`).join("")}</div>`:"";
-  $("#view").innerHTML=`<div class="sec-head"><h2>Upcoming group rides</h2><button class="btn ghost" data-act="tab" data-tab="routes">Browse routes</button><button class="btn primary" data-act="plan">Plan a ride</button></div>${body}${log}`;
+    <div class="mini">${past.map(r=>{const rv=Object.values(r.ratings||{});const avg=rv.length?rv.reduce((a,b)=>a+b,0)/rv.length:0;const rode=S.uid&&(r.riders||[]).includes(S.uid);const mineR=(r.ratings||{})[S.uid];
+      return `<div class="mini-item" style="cursor:default"><div class="dateblock" style="width:52px"><div class="m">${MON[parse(r.date).getMonth()].toUpperCase()}</div><div class="d" style="font-size:22px">${parse(r.date).getDate()}</div></div><div><b>${esc(r.title||r.dest)}</b><span>${esc(r.dest)} · ${(r.riders||[]).length} rode · ${esc(names(r.riders).slice(0,4).join(", "))}${(r.riders||[]).length>4?"…":""}</span>
+      <span class="rate">${rv.length?stars(avg)+` ${avg.toFixed(1)} from ${rv.length} rider${rv.length>1?"s":""}`:"Not rated yet"}${rode?` · Your rating: ${[1,2,3,4,5].map(n=>`<button class="star${mineR>=n?" on":""}" data-act="rate" data-id="${esc(r._id)}" data-v="${n}" aria-label="Rate ${n} of 5">★</button>`).join("")}`:""}</span></div>${r.routeId?`<button class="btn ghost" style="padding:3px 10px;font-size:12.5px" data-act="route" data-id="${esc(r.routeId)}">Route</button>`:""}</div>`}).join("")}</div>`:"";
+  $("#view").innerHTML=`<div class="sec-head"><h2>Group rides</h2><button class="btn ghost" data-act="tab" data-tab="routes">Browse routes</button><button class="btn primary" data-act="plan">Plan a ride</button></div>${stats}${seg}${body}${log}`;
 }
+function names(ids){const rs=allRiders();return (ids||[]).map(id=>rs[id]?.name||"Rider")}
 
 /* ---------- profile tab ---------- */
 function newDraft(){const r=S.editId?S.riders[S.editId]:me();const d=r?JSON.parse(JSON.stringify(r)):{name:"",area:"",phone:"",years:"",styles:[],bike:{make:"",model:"",cc:"",type:"Standard"},dest:[],bio:"",dates:[]};d.gender=d.gender||"";return d}
@@ -793,13 +879,124 @@ function planRide(date,inviteId,routeId){
    ${inv?`<p class="hint">Inviting ${esc(inv.name)}. ${overlap(inv).length?"Shared free dates: "+overlap(inv).map(short).join(", "):"No shared dates yet, pick any day."}</p>`:""}
    <div class="field"><label for="r-dest">Route or destination</label><select id="r-dest"><optgroup label="Club routes">${ROUTES.map(rt=>`<option value="route:${rt.id}"${routeId===rt.id?" selected":""}>${esc(rt.name)} · ${rt.km} km · ${rt.diff}${rt.days>1?" · "+rt.days+" days":""}</option>`).join("")}</optgroup><optgroup label="Other places">${DEST.map(([n,k])=>`<option value="${esc(n)}">${esc(n)} · ~${k} km</option>`).join("")}</optgroup></select><p class="hint">Club routes show their difficulty, climb and stages to everyone who joins.</p></div>
    <div class="field"><label for="r-title">Ride name</label><input type="text" id="r-title" maxlength="50" placeholder="e.g. Sunday run to Nathia Gali"></div>
-   <div class="two"><div class="field"><label for="r-date">Date</label><input type="date" id="r-date" required min="${TODAY}" value="${date||""}"></div><div class="field"><label for="r-time">Start time</label><input type="text" id="r-time" maxlength="12" placeholder="6:00 AM"></div></div>
-   <div class="field"><label for="r-meet">Meeting point</label><input type="text" id="r-meet" maxlength="60" placeholder="e.g. Faisal Mosque parking"></div>
-   <div class="field"><label for="r-notes">Notes</label><textarea id="r-notes" maxlength="300" placeholder="Pace, fuel stops, gear required"></textarea></div>
+   <div class="two"><div class="field"><label for="r-kind">Ride type</label><select id="r-kind">${RIDE_KIND.map(k=>`<option>${k}</option>`).join("")}</select></div><div class="field"><label for="r-pace">Pace</label><select id="r-pace">${Object.entries(PACE).map(([k,v])=>`<option value="${k}"${k==="Steady"?" selected":""}>${k}: ${v.toLowerCase()}</option>`).join("")}</select></div></div>
+   <div class="two"><div class="field"><label for="r-date">Date</label><input type="date" id="r-date" required min="${TODAY}" value="${date||""}"></div><div class="field"><label for="r-time">Rolls out at</label><input type="text" id="r-time" maxlength="12" placeholder="6:00 AM"></div></div>
+   <div class="two"><div class="field"><label for="r-meet">Meeting point</label><input type="text" id="r-meet" maxlength="60" placeholder="e.g. Faisal Mosque parking"></div><div class="field"><label for="r-back">Back by</label><input type="text" id="r-back" maxlength="20" placeholder="e.g. 6:00 PM or next day"></div></div>
+   <div class="field"><label for="r-stops">Fuel and regroup stops</label><input type="text" id="r-stops" maxlength="160" placeholder="Separate with commas, e.g. Abbottabad fuel, Balakot lunch"></div>
+   <div class="three"><div class="field"><label for="r-max">Max riders</label><input type="number" id="r-max" min="2" max="40" value="10" inputmode="numeric"></div><div class="field"><label for="r-cc">Min engine (cc)</label><input type="number" id="r-cc" min="0" max="2000" step="5" placeholder="Any" inputmode="numeric"></div><div class="field"><label for="r-cost">Cost each (Rs)</label><input type="number" id="r-cost" min="0" step="100" placeholder="Fuel, food, stay" inputmode="numeric"></div></div>
+   <div class="field"><label for="r-level">Rider level</label><select id="r-level">${LEVELS.map(l=>`<option>${l}</option>`).join("")}</select></div>
+   <fieldset class="field gearset"><legend class="lbl">Required gear</legend><div class="chips">${GEAR.map((g,i)=>`<label class="chk"><input type="checkbox" name="r-gear" value="${g}"${i<3?" checked":""}> ${g}</label>`).join("")}</div></fieldset>
+   <div class="field"><label for="r-notes">Notes</label><textarea id="r-notes" maxlength="300" placeholder="Anything else riders should know"></textarea></div>
+   <p class="hint">Riders who join will see this ride's chat, roll call and a waitlist once it's full.</p>
    <div class="row"><span class="spacer"></span><button type="button" class="btn" data-act="close">Cancel</button><button type="submit" class="btn primary" data-invite="${esc(inviteId||"")}">Post ride</button></div></form>`);
 }
 
 /* ---------- render router ---------- */
+/* ---------- weather helpers ---------- */
+function wxKind(c){c=Number(c);if(c===0)return"sun";if(c<=2)return"part";if(c===3)return"cloud";if(c===45||c===48)return"fog";if(c>=51&&c<=57)return"drizzle";if((c>=61&&c<=67)||(c>=80&&c<=82))return"rain";if((c>=71&&c<=77)||c===85||c===86)return"snow";if(c>=95)return"storm";return"cloud"}
+const WX_LABEL={sun:"Clear",part:"Partly cloudy",cloud:"Cloudy",fog:"Fog",drizzle:"Drizzle",rain:"Rain",snow:"Snow",storm:"Thunderstorm"};
+function wxIcon(c,sz){const k=wxKind(c);sz=sz||18;
+  const cloud=(f,y)=>`<path d="M7 ${17+(y||0)}a4 4 0 0 1-.4-8A5.5 5.5 0 0 1 17 ${7.5+(y||0)}a4 4 0 0 1 .5 9.5z" fill="${f}"/>`;
+  const sun=(cx,cy,r)=>`<circle cx="${cx}" cy="${cy}" r="${r}" fill="#F5C518"/>`;
+  const g={sun:sun(12,12,4.5)+`<g stroke="#F5C518" stroke-width="2" stroke-linecap="round"><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></g>`,
+    part:sun(9,8,4)+cloud("#C3CBD0",2),cloud:cloud("#AEB7BD"),fog:`<g stroke="#AEB7BD" stroke-width="2" stroke-linecap="round"><path d="M4 8h16M2 12h20M4 16h16M7 20h10"/></g>`,
+    drizzle:cloud("#9AA4AA",-2)+`<g stroke="#5AA9FF" stroke-width="2" stroke-linecap="round"><path d="M9 18v1.5M15 18v1.5"/></g>`,
+    rain:cloud("#8F99A0",-2)+`<g stroke="#5AA9FF" stroke-width="2" stroke-linecap="round"><path d="M8 17l-1 4M12 17l-1 4M16 17l-1 4"/></g>`,
+    snow:cloud("#C9D3DA",-2)+`<g fill="#FFFFFF"><circle cx="8" cy="19" r="1.4"/><circle cx="12" cy="21" r="1.4"/><circle cx="16" cy="19" r="1.4"/></g>`,
+    storm:cloud("#7F8A91",-2)+`<path d="M13 15l-3 5h3l-1 3 4-6h-3l1-2z" fill="#F5C518"/>`};
+  return `<svg class="wxi" width="${sz}" height="${sz}" viewBox="0 0 24 24" role="img" aria-label="${WX_LABEL[k]}">${g[k]}</svg>`}
+function wxDay(loc,date){if(!loc||!date)return null;const f=WX.f&&WX.f.locs&&WX.f.locs[loc];
+  if(f){const i=f.d.indexOf(date);if(i>=0&&f.hi[i]!=null)return{kind:"f",c:f.c[i],hi:Math.round(f.hi[i]),lo:Math.round(f.lo[i]),p:f.p[i]==null?0:f.p[i],w:f.w[i]==null?null:Math.round(f.w[i])}}
+  const n=WXN.norm[loc];if(!n)return null;const [hi,lo,wet]=n[parse(date).getMonth()];
+  return{kind:"t",c:wet>=45?(lo<=0?71:61):wet>=25?(lo<=0?85:2):(hi<=2?3:0),hi,lo,p:wet,w:null}}
+function wxWarn(x){if(!x)return[];const a=[];const k=wxKind(x.c);
+  if(k==="storm")a.push("Thunderstorms");else if(k==="snow")a.push("Snow");
+  if(x.kind==="f"&&x.p>=60&&k!=="snow"&&k!=="storm")a.push("Rain likely");
+  if(x.w!=null&&x.w>=40)a.push("Strong wind "+x.w+" km/h");
+  if(x.lo<=0)a.push("Freezing, ice on road");if(x.hi>=40)a.push("Extreme heat");
+  if(k==="fog")a.push("Low visibility");return a}
+function wxMeta(x,date){return x.kind==="f"?`${WX_LABEL[wxKind(x.c)]} · ${x.p}% rain${x.w!=null?" · wind "+x.w+" km/h":""}`:`Typical ${MON[parse(date).getMonth()]}: rain on ${x.p}% of days`}
+function wxRow(name,loc,date){const x=wxDay(loc,date);if(!x)return"";const w=wxWarn(x);
+  return `<div class="wxrow${w.length?" warn":""}">${wxIcon(x.c,24)}<div style="min-width:0;flex:1"><b>${esc(name)}</b><span>${wxMeta(x,date)}</span>${w.length?`<em>${esc(w.join(" · "))}</em>`:""}</div><div class="wx-t">${x.hi}°<small>${x.lo}°</small></div></div>`}
+function wxChip(loc,date,prefix){const x=wxDay(loc,date);if(!x)return"";const w=wxWarn(x);
+  return `<span class="wxchip${w.length?" warn":""}" title="${esc(w.join(", ")||WX_LABEL[wxKind(x.c)])}">${wxIcon(x.c,16)}${prefix?esc(prefix)+" ":""}${x.kind==="t"?"~":""}${x.hi}°/${x.lo}°${x.kind==="f"?" · "+x.p+"%":""}</span>`}
+function wxStamp(){if(!WX.f)return `Typical weather from Open-Meteo history (2023–2025). Live forecast not loaded.`;
+  const h=Math.round((Date.now()-WX.f.updatedAt)/36e5);const last=WX.f.locs.isb.d.filter((d,i)=>WX.f.locs.isb.hi[i]!=null).slice(-1)[0];
+  return `${WX.live?"Live forecast":"Forecast"} updated ${h<1?"under an hour":h<48?h+" h":Math.round(h/24)+" days"} ago, to ${short(last)}. Later dates show typical weather (~).`}
+function nextSat(){const d=new Date();d.setDate(d.getDate()+((6-d.getDay()+7)%7||7));return ds(d)}
+function routeWx(rt,date){const seen=new Set();const rows=[];rt.wp.forEach(q=>{const loc=WX_STOP[q[0]];if(!loc||seen.has(loc))return;seen.add(loc);rows.push([q[0],loc])});
+  const warns=[];rows.forEach(([n,l])=>{const w=wxWarn(wxDay(l,date));if(w.length)warns.push(n+": "+w.join(", ").toLowerCase())});
+  return `<div class="wxbox"><div class="row" style="margin-bottom:8px"><div class="lbl">Weather on the way</div><span class="spacer"></span><label class="hint" for="wx-date">Ride date</label><input type="date" id="wx-date" data-route="${rt.id}" min="${TODAY}" value="${date}" style="width:auto;padding:5px 8px"></div>
+   <div class="${warns.length?"wxsum warn":"wxsum"}">${warns.length?`<b>Check conditions.</b> ${esc(warns.join("; "))}.`:`<b>Looks rideable.</b> No rain, wind, ice or heat warnings at the stops for ${nice(date)}.`}</div>
+   <div class="wxrows">${rows.map(([n,l])=>wxRow(n,l,date)).join("")}</div><p class="hint" style="margin-top:8px">${wxStamp()}</p></div>`}
+async function wxLoad(){
+  try{const c=JSON.parse(localStorage.getItem("mr-wx")||"null");if(c&&c.locs&&(!WX.f||c.updatedAt>WX.f.updatedAt))WX.f=c}catch(e){}
+  try{const keys=Object.keys(WXN.locs);const lat=keys.map(k=>WXN.locs[k][1]).join(","),lon=keys.map(k=>WXN.locs[k][2]).join(",");
+    const r=await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max,wind_speed_10m_max&timezone=Asia%2FKarachi&forecast_days=16`);
+    if(!r.ok)throw new Error("status "+r.status);const j=await r.json();const arr=Array.isArray(j)?j:[j];const locs={};
+    keys.forEach((k,i)=>{const d=arr[i].daily;locs[k]={d:d.time,c:d.weather_code,hi:d.temperature_2m_max,lo:d.temperature_2m_min,p:d.precipitation_probability_max,w:d.wind_speed_10m_max}});
+    WX.f={updatedAt:Date.now(),source:"Open-Meteo",locs};WX.live=true;try{localStorage.setItem("mr-wx",JSON.stringify(WX.f))}catch(e){}
+  }catch(e){/* direct calls are blocked inside the Claude app; the shared forecast from the database is used there */}
+  wxRefresh()}
+function wxRefresh(){if(S.tab!=="profile")render();if(dlg.open&&S.openRoute&&$("#wx-slot")){const i=$("#wx-date");$("#wx-slot").innerHTML=routeWx(routeById(S.openRoute),i?i.value:nextSat())}}
+/* ---------- road status ---------- */
+const RS_LABEL={open:"Open",caution:"Open, take care",partial:"Partly open",closed:"Closed",check:"Check before riding",unknown:"No recent report"};
+const RS_ORDER=["open","caution","partial","closed"];
+const SRC={
+ nhmp:["NHMP · Motorway Police","https://x.com/NHMPofficial","Live closures and fog, snow and repair advisories. Helpline 130."],
+ nhmpweb:["NHMP website","https://nhmp.gov.pk","Road status and travel advisories."],
+ nha:["National Highway Authority","https://nha.gov.pk","Repairs and landslide or snow clearing on the N-15 (Kaghan) and N-35 (KKH)."],
+ ndma:["NDMA","https://www.ndma.gov.pk","National disaster and travel advisories for the north."],
+ pmd:["Pakistan Meteorological Department","https://www.pmd.gov.pk","Official weather warnings."],
+ gb:["Gilgit-Baltistan Tourism","https://visitgilgitbaltistan.gov.pk","GB government and GBDMA road and weather advisories."]};
+const HELP=[["130","NHMP Motorway Police helpline"],["1122","Rescue 1122"],["1422","KP Tourism helpline (Kaghan, Naran, Galiyat)"]];
+const ROAD_SRC={"pir-sohawa":["pmd"],khanpur:["nhmp","pmd"],murree:["nhmp","ndma","pmd"],galiyat:["ndma","pmd"],"kallar-kahar":["nhmp","nhmpweb"],
+  neelum:["ndma","pmd"],babusar:["nha","nhmp","ndma","pmd"],"kkh-hunza":["nha","nhmp","gb","ndma"],khunjerab:["gb","nha","ndma"],skardu:["gb","nha","ndma"]};
+/* usual seasonal patterns: months are 1-12. closed = usually snowbound, check = often disrupted */
+const SEASON={
+ babusar:{closed:[12,1,2,3,4],check:[5,11],why:"Babusar Top is usually snowbound from about November to late May. The road to Naran opens earlier, around April."},
+ khunjerab:{check:[12,1,2,3],why:"The Khunjerab border crossing has traditionally closed from 1 December to 31 March. Year-round opening has been discussed and winter openings sometimes happen on request, so confirm with GB authorities."},
+ neelum:{check:[12,1,2],why:"Upper Neelum is often cut off by snow in mid-winter."},
+ galiyat:{check:[1,2],why:"Snow on the Galiyat road in January and February. Traffic is sometimes stopped after heavy snowfall."},
+ murree:{check:[1,2],why:"Snowfall can block Murree roads and bring entry restrictions."},
+ "kkh-hunza":{check:[7,8,12,1,2],why:"Monsoon landslides in July and August, and snow and rockfall in winter, often block the KKH near Kohistan and Chilas."},
+ skardu:{check:[7,8,12,1,2],why:"Landslides often block the Jaglot–Skardu road in the monsoon and in winter."}};
+function rsSeason(rt,date){const r=SEASON[rt.id];if(!r)return null;const m=parse(date).getMonth()+1;
+  if((r.closed||[]).includes(m))return{s:"closed",why:r.why,kind:"season"};if((r.check||[]).includes(m))return{s:"check",why:r.why,kind:"season"};return null}
+function rsWeather(rt,date){const loc=WX_STOP[rt.top[0]]||WX_DEST[rt.to];const x=wxDay(loc,date);if(!x||x.kind!=="f")return null;const k=wxKind(x.c);
+  if(k==="snow"&&rt.top[2]>2000)return{s:"check",why:`Snow forecast at ${rt.top[0]} on ${short(date)}. High roads can close at short notice.`,kind:"weather"};
+  if(k==="storm"||(x.p>=70&&["kkh-hunza","skardu","neelum","babusar"].includes(rt.id)))return{s:"check",why:`Heavy rain or storms forecast on ${short(date)}. Landslides are likely on mountain roads.`,kind:"weather"};return null}
+function rsOfficial(rt){const o=S.roads?.routes?.[rt.id];return o&&o.s&&Date.now()-o.at<10*864e5?{...o,kind:"official"}:null}
+function rsReports(rt){return S.reports.filter(r=>r.routeId===rt.id&&Date.now()-(r.seen||r.at)<72*36e5).sort((a,b)=>(b.seen||b.at)-(a.seen||a.at))}
+function roadStatus(rt,date){date=date||TODAY;const near=date<=ds(new Date(Date.now()+3*864e5));
+  const off=rsOfficial(rt),rep=near?rsReports(rt)[0]:null;
+  if(near&&off&&(!rep||off.at>=(rep.seen||rep.at)-6*36e5))return off;
+  if(rep)return{s:rep.s,why:rep.note||"",kind:"rider",at:rep.seen||rep.at,by:rep.by,n:1+(rep.confirms||[]).length};
+  if(near&&off)return off;
+  const se=rsSeason(rt,date);if(se&&se.s==="closed")return se;
+  return rsWeather(rt,date)||se||{s:"unknown",kind:"none",why:""}}
+function rsWho(x){if(x.kind==="official")return `${esc(x.src||"Official update")}, ${ago(x.at)} ago`;if(x.kind==="rider")return `Rider report, ${ago(x.at)} ago${x.n>1?` · ${x.n} riders confirm`:""}`;if(x.kind==="season")return"Usual seasonal pattern";if(x.kind==="weather")return"From the weather forecast";return"No official update or rider report in the last 3 days"}
+function rsPill(rt,date,lead){const x=roadStatus(rt,date);if(x.kind==="none"&&!lead)return"";
+  return `<span class="rs rs-${x.s}" title="${esc(rsWho(x)+(x.why?": "+x.why:""))}"><i></i>${lead?esc(lead)+" ":""}${RS_LABEL[x.s]||x.s}${x.kind==="season"||x.kind==="weather"?" (likely)":""}</span>`}
+const gq=s=>encodeURIComponent(s+", Pakistan");
+function gDir(rt){const mids=rt.wp.slice(1,-1).map(q=>q[0].replace(/\s*\(.*\)/,"")).slice(0,8);
+  return `https://www.google.com/maps/dir/?api=1&origin=${gq(rt.wp[0][0].replace(/\s*\(.*\)/,""))}&destination=${gq(rt.wp[rt.wp.length-1][0])}${mids.length?"&waypoints="+mids.map(gq).join("%7C"):""}&travelmode=driving`}
+function gTraffic(rt){const loc=WX_STOP[rt.top[0]]||WX_DEST[rt.to];const L=WXN.locs[loc];return L?`https://www.google.com/maps/@${L[1]},${L[2]},10z/data=!5m1!1e1`:`https://www.google.com/maps/search/?api=1&query=${gq(rt.to)}`}
+function roadBox(rt){const x=roadStatus(rt,TODAY),off=rsOfficial(rt),reps=rsReports(rt),se=rsSeason(rt,TODAY),wx=rsWeather(rt,TODAY);const can=S.uid&&S.live&&!S.readOnly;
+  return `<div class="roadbox"><div class="row" style="margin-bottom:10px"><div class="lbl">Road status today</div><span class="spacer"></span>${rsPill(rt,TODAY," ")}</div>
+   <p class="rs-why"><b>${RS_LABEL[x.s]}.</b> ${x.why?esc(x.why)+" ":""}<span class="hint">${rsWho(x)}.</span>${x.kind==="official"&&x.url?` <a href="${esc(x.url)}" target="_blank" rel="noopener">Source</a>`:""}</p>
+   <div class="gmaps"><a class="btn primary sm" href="${gDir(rt)}" target="_blank" rel="noopener">Open route in Google Maps</a><a class="btn sm" href="${gTraffic(rt)}" target="_blank" rel="noopener">Live traffic near ${esc(rt.top[0])}</a></div>
+   ${S.standalone?`<div class="gframe"><iframe title="Map of ${esc(rt.name)}" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://maps.google.com/maps?q=${gq(rt.top[0])}&z=${rt.km>200?8:10}&output=embed"></iframe></div>`:`<p class="hint">Google Maps opens in a new tab. In Google Maps, closed roads show as red dotted lines and live traffic in colour.</p>`}
+   <div class="rs-sig">
+    <div><span class="lbl">Official</span>${off?`<p>${rsPill(rt,TODAY," ")} ${off.note?esc(off.note):""} <span class="hint">${esc(off.src||"")} · ${ago(off.at)} ago</span>${off.url?` <a href="${esc(off.url)}" target="_blank" rel="noopener">Source</a>`:""}</p>`:`<p class="hint">No official update in the last 10 days.</p>`}</div>
+    <div><span class="lbl">Riders on the road (last 3 days)</span>${reps.length?reps.slice(0,4).map(r=>{const mine=S.uid&&(r.by===S.uid||(r.confirms||[]).includes(S.uid));return `<div class="rsrep"><span class="rs rs-${esc(r.s)}"><i></i>${RS_LABEL[r.s]||esc(r.s)}</span><div style="flex:1;min-width:0">${r.note?esc(r.note):""} <span class="hint">${esc(allRiders()[r.by]?.name||"A rider")} · ${ago(r.seen||r.at)} ago${(r.confirms||[]).length?` · ${(r.confirms||[]).length} confirmed`:""}</span></div>${can&&!mine&&!r.sample?`<button class="btn ghost sm" data-act="rs-confirm" data-id="${esc(r._id)}">Still true</button>`:""}</div>`}).join(""):`<p class="hint">No reports yet.</p>`}</div>
+    ${se||wx?`<div><span class="lbl">Season and weather</span>${[se,wx].filter(Boolean).map(z=>`<p>${esc(z.why)}</p>`).join("")}</div>`:""}
+   </div>
+   ${can?`<form id="rsf" class="rsf" data-route="${rt.id}"><span class="lbl">Report the road now</span><div class="row" style="gap:6px">${RS_ORDER.map((s,i)=>`<label class="chk rs-${s}"><input type="radio" name="rs-s" value="${s}"${i===0?" checked":""}> ${RS_LABEL[s]}</label>`).join("")}</div><div class="row" style="gap:8px"><input type="text" id="rs-note" maxlength="140" placeholder="Where and what, e.g. landslide cleared at Lotar, one lane" aria-label="Report details" style="flex:1;min-width:200px"><button class="btn" type="submit">Post report</button></div></form>`:`<p class="hint">Sign in with a rider profile to report the road.</p>`}
+   ${S.canEdit&&S.live?`<details class="rsadmin"><summary>Set official status (editors)</summary><form id="rsof" data-route="${rt.id}" class="rsf"><div class="row" style="gap:6px">${RS_ORDER.map((s,i)=>`<label class="chk rs-${s}"><input type="radio" name="rso-s" value="${s}"${(off?off.s===s:i===0)?" checked":""}> ${RS_LABEL[s]}</label>`).join("")}</div>
+     <input type="text" id="rso-note" maxlength="160" placeholder="What the source says" aria-label="Official note" value="${esc(off?.note||"")}"><div class="two"><input type="text" id="rso-src" maxlength="60" placeholder="Source, e.g. NHMP on X" aria-label="Source name" value="${esc(off?.src||"")}"><input type="url" id="rso-url" maxlength="300" placeholder="https://link to the post" aria-label="Source link" value="${esc(off?.url||"")}"></div><button class="btn amber" type="submit">Save official status</button></form></details>`:""}
+   <div class="rs-src"><span class="lbl">Confirm with official sources</span><ul>${(ROAD_SRC[rt.id]||["ndma"]).map(k=>`<li><a href="${SRC[k][1]}" target="_blank" rel="noopener">${SRC[k][0]}</a><span>${SRC[k][2]}</span></li>`).join("")}</ul>
+    <p class="hint">Helplines: ${HELP.map(([n,l])=>`<b class="phone">${n}</b> ${l}`).join(" · ")}</p></div></div>`}
 /* ---------- routes tab ---------- */
 let gid=0;
 function elevSvg(rt,big){
@@ -827,12 +1024,15 @@ function renderRoutes(){
      <div><div class="row" style="gap:8px;margin-bottom:4px">${diffPill(rt.diff)}<span class="hint">${esc(rt.season)}</span></div><h3 style="font-size:23px;text-transform:uppercase;line-height:1.05">${esc(rt.name)}</h3><small class="hint">Islamabad → ${esc(rt.to)}</small></div>
      <div class="rstats"><div><b>${rt.km}</b><span>km</span></div><div><b>${rideTime(rt.km)}</b><span>ride time</span></div><div><b>↑${(Math.round(rt.gain/100)*100).toLocaleString()}</b><span>m climb</span></div><div><b>${rt.top[2].toLocaleString()}</b><span>m high</span></div></div>
      ${surfBar(rt)}
+     <div class="row" style="gap:6px">${rsPill(rt,TODAY,"Today:")}${wxChip(WX_STOP[rt.top[0]]||WX_DEST[rt.to],nextSat(),"Sat at "+rt.top[0]+":")}</div>
      <div class="row hint" style="gap:14px"><span>${hl} highlight${hl===1?"":"s"}</span><span>${n} rider${n===1?"":"s"} at this level</span></div>
      <div class="actions"><button class="btn" data-act="route" data-id="${rt.id}">Route details</button><button class="btn primary" data-act="plan-route" data-id="${rt.id}">Plan group ride</button></div></article>`}).join("")}</div>`}
 function routeDetail(id){const rt=routeById(id);if(!rt)return;S.openRoute=id;
   openDlg(`<div class="dlg" style="gap:16px"><div><div class="row" style="gap:8px;margin-bottom:6px">${diffPill(rt.diff)}<span class="hint">${rt.days>1?rt.days+"-day tour":"Day ride"} · ${esc(rt.season)}</span></div><h2>${esc(rt.name)}</h2><p class="hint" style="margin-top:6px">${esc(rt.about)}</p></div>
    <div class="rstats"><div><b>${rt.km}</b><span>km one way</span></div><div><b>${rideTime(rt.km)}</b><span>riding</span></div><div><b>↑${(Math.round(rt.gain/100)*100).toLocaleString()}</b><span>m climb</span></div><div><b>${rt.top[2].toLocaleString()}</b><span>m highest</span></div></div>
    <div class="elev-wrap">${elevSvg(rt,true)}</div>
+   <div id="rs-slot">${roadBox(rt)}</div>
+   <div id="wx-slot">${routeWx(rt,S.selDate&&S.selDate>=TODAY?S.selDate:nextSat())}</div>
    <div><div class="lbl" style="margin-bottom:6px">Road surface</div>${surfBar(rt)}${surfLegend(rt)}</div>
    ${rt.stages?`<div><div class="lbl" style="margin-bottom:8px">Stages</div><ol class="stages">${rt.stages.map(([n,k],i)=>`<li><b>Day ${i+1}</b><span>${esc(n)}</span><em>${k} km · ${rideTime(k)}</em></li>`).join("")}</ol></div>`:""}
    <div><div class="lbl" style="margin-bottom:8px">Stops on the way</div><ol class="stops">${rt.wp.map(q=>`<li><span>${esc(q[0])}</span><em>km ${q[1]} · ${q[2].toLocaleString()} m</em></li>`).join("")}</ol></div>
@@ -894,11 +1094,24 @@ document.addEventListener("click",async e=>{
   if(a==="rm-photo"){readForm();S.draft.photo="";renderProfile()}
   if(a==="clear-dates"){S.draft.dates=[];renderPCal()}
   if(a==="style"||a==="dest"){const arr=a==="style"?S.draft.styles:S.draft.dest;const v=t.dataset.v;const i=arr.indexOf(v);i>=0?arr.splice(i,1):arr.push(v);t.setAttribute("aria-pressed",i<0)}
-  if(a==="join"||a==="leave"){
+  if(a==="rs-confirm"){const r=S.reports.find(x=>x._id===id);if(!r||!S.uid)return;
+    try{await S.db.doc("roadreports/"+id).update({confirms:[...new Set([...(r.confirms||[]),S.uid])],seen:Date.now()});toast("Thanks for confirming")}catch(err){toast("Couldn't confirm. "+(err?.message||""))}return}
+  if(a==="rfilter"){S.rf=t.dataset.v;renderRides();return}
+  if(a==="rcopy"){const r=allRides().find(x=>x._id===id);if(!r)return;try{await navigator.clipboard.writeText(rideText(r));toast("Ride details copied. Paste them into your group chat.")}catch{toast("Couldn't copy. Use the WhatsApp button instead.")}return}
+  if(["join","leave","sweep","unsweep","checkin","rate"].includes(a)){
+    if(id&&id.startsWith("sample-")){toast("This is a sample ride. Post your own with Plan a ride.");return}
     if(!me()){planRide();return}
-    const r=S.rides.find(x=>x._id===id);if(!r)return;let list=[...(r.riders||[])];
-    list=a==="join"?[...new Set([...list,S.uid])]:list.filter(x=>x!==S.uid);
-    try{await S.db.doc("rides/"+id).update({riders:list});toast(a==="join"?"You're on this ride":"You left the ride")}catch(err){toast("Couldn't update the ride. "+(err?.message||""))}}
+    const r=S.rides.find(x=>x._id===id);if(!r)return;
+    let riders=[...(r.riders||[])],wl=[...(r.waitlist||[])];const max=Number(r.max)||0;const u={};let msg="";
+    if(a==="join"){if(max&&riders.length>=max){wl=[...new Set([...wl,S.uid])];msg="The ride is full. You're on the waitlist."}else{riders=[...new Set([...riders,S.uid])];msg="You're on this ride"}u.riders=riders;u.waitlist=wl}
+    if(a==="leave"){const was=riders.includes(S.uid);riders=riders.filter(x=>x!==S.uid);wl=wl.filter(x=>x!==S.uid);
+      if(was&&wl.length&&(!max||riders.length<max)){riders.push(wl.shift())}
+      u.riders=riders;u.waitlist=wl;if(r.sweep===S.uid)u.sweep="";msg=was?"You left the ride":"You left the waitlist"}
+    if(a==="sweep"){u.sweep=S.uid;msg="You're riding sweep at the back of the group"}
+    if(a==="unsweep"){u.sweep="";msg="You're no longer riding sweep"}
+    if(a==="checkin"){u.checkin=[...new Set([...(r.checkin||[]),S.uid])];msg="Checked in at the meeting point"}
+    if(a==="rate"){u.ratings={...(r.ratings||{}),[S.uid]:Number(t.dataset.v)};msg="Thanks for rating the ride"}
+    try{await S.db.doc("rides/"+id).update(u);toast(msg)}catch(err){toast("Couldn't update the ride. "+(err?.message||""))}return}
   if(a==="cancel"){
     if(t.dataset.confirm!=="1"){t.dataset.confirm="1";t.textContent="Tap again to cancel";setTimeout(()=>{if(t.isConnected){t.dataset.confirm="";t.textContent="Cancel ride"}},4000);return}
     try{await S.db.doc("rides/"+id).delete();toast("Ride cancelled")}catch(err){toast("Couldn't cancel the ride")}}
@@ -906,6 +1119,7 @@ document.addEventListener("click",async e=>{
 document.addEventListener("keydown",e=>{if((e.key==="Enter"||e.key===" ")&&e.target.matches('label[for="p-photo"]')){e.preventDefault();$("#p-photo").click()}});
 dlg.addEventListener("click",e=>{if(e.target===dlg)dlg.close()});
 dlg.addEventListener("close",()=>{S.openRoute=null});
+document.addEventListener("toggle",e=>{const t=e.target;if(t.classList&&t.classList.contains("rchat")){t.open?S.chatOpen.add(t.dataset.id):S.chatOpen.delete(t.dataset.id)}},true);
 document.addEventListener("input",e=>{
   const id=e.target.id;
   if(id==="v-cnic"){const dg=e.target.value.replace(/\D/g,"").slice(0,13);e.target.value=dg.length>12?dg.slice(0,5)+"-"+dg.slice(5,12)+"-"+dg.slice(12):dg.length>5?dg.slice(0,5)+"-"+dg.slice(5):dg}
@@ -917,6 +1131,7 @@ document.addEventListener("change",e=>{
     resizePhoto(f).then(p=>{S.draft.photo=p;renderProfile();toast("Photo added. Save your profile to publish it.")}).catch(err=>toast(err.message));}
   if(id==="ft"){S.type=e.target.value;renderRiders()}
   if(id==="fg"){S.gender=e.target.value;renderRiders()}
+  if(id==="wx-date"&&e.target.value){const rt=routeById(e.target.dataset.route);if(rt)$("#wx-slot").innerHTML=routeWx(rt,e.target.value<TODAY?TODAY:e.target.value)}
   if(id==="fd"){S.date=e.target.value;renderRiders()}
   if(id==="fs"){S.shared=e.target.checked;renderRiders()}
 });
@@ -953,10 +1168,27 @@ document.addEventListener("submit",async e=>{
     try{await S.db.collection("highlights").add({routeId:S.openRoute,type,title,note,by:S.uid,at:Date.now(),votes:[S.uid]});e.target.reset();toast("Highlight added. Thanks for helping other riders.")}
     catch(err){toast(err?.code==="quota_exceeded"?"The highlights board is full.":"Couldn't add the highlight. "+(err?.message||""))}
     return}
+  if(e.target.id==="rsf"||e.target.id==="rsof"){const rid=e.target.dataset.route;const off=e.target.id==="rsof";
+    const st=(e.target.querySelector('input[type=radio]:checked')||{}).value;if(!RS_ORDER.includes(st))return;
+    try{if(off){const url=$("#rso-url").value.trim();if(url&&!/^https:\/\//.test(url)){toast("Use a link that starts with https://");return}
+        await S.db.doc("roads/status").set({updatedAt:Date.now(),routes:{...(S.roads?.routes||{}),[rid]:{s:st,note:$("#rso-note").value.trim(),src:$("#rso-src").value.trim()||"Club editor",url,at:Date.now(),by:S.uid}}});toast("Official status saved")}
+      else{await S.db.collection("roadreports").add({routeId:rid,s:st,note:$("#rs-note").value.trim().slice(0,140),by:S.uid,at:Date.now(),seen:Date.now(),confirms:[]});toast("Road report posted. Thanks for keeping riders safe.")}}
+    catch(err){toast("Couldn't save. "+(err?.message||""))}return}
+  if(e.target.classList.contains("chatf")){
+    const id=e.target.dataset.id,inp=e.target.querySelector("input"),txt=inp.value.trim();if(!txt)return;
+    if(id.startsWith("sample-")){toast("This is a sample ride. Post your own with Plan a ride.");return}
+    const r=S.rides.find(x=>x._id===id);if(!r||!S.uid)return;
+    try{await S.db.doc("rides/"+id).update({chat:[...(r.chat||[]),{by:S.uid,at:Date.now(),t:txt.slice(0,200)}].slice(-50)});inp.value=""}
+    catch(err){toast("Couldn't send. "+(err?.message||""))}
+    return}
   if(e.target.id==="rf"){
     const v=id=>$("#"+id).value.trim();const date=v("r-date");if(!date||date<TODAY){toast("Pick a date from today on");return}
     const sel=v("r-dest");const rt=sel.startsWith("route:")?routeById(sel.slice(6)):null;const dest=rt?rt.to:sel;const inv=e.submitter?.dataset.invite;
-    const ride={title:v("r-title")||(rt?rt.name:"Ride to "+dest),dest,routeId:rt?rt.id:"",date,time:v("r-time"),meet:v("r-meet"),notes:v("r-notes"),organizer:S.uid,riders:[S.uid],invited:inv?[inv]:[],createdAt:Date.now()};
+    const num=(id,lo,hi)=>{const n=Math.round(Number(v(id)));return n>=lo&&n<=hi?n:0};
+    const ride={title:v("r-title")||(rt?rt.name:"Ride to "+dest),dest,routeId:rt?rt.id:"",date,time:v("r-time"),back:v("r-back"),meet:v("r-meet"),notes:v("r-notes"),
+      kind:v("r-kind"),pace:v("r-pace"),level:v("r-level"),max:num("r-max",2,40),minCc:num("r-cc",1,2000),cost:num("r-cost",1,1000000),
+      stops:v("r-stops").split(",").map(x=>x.trim()).filter(Boolean).slice(0,8),gear:[...document.querySelectorAll('input[name="r-gear"]:checked')].map(x=>x.value),
+      organizer:S.uid,riders:[S.uid],waitlist:[],sweep:"",checkin:[],chat:[],ratings:{},invited:inv?[inv]:[],createdAt:Date.now()};
     try{await S.db.collection("rides").add(ride);dlg.close();S.tab="rides";render();toast(inv?"Ride posted. Share the date with "+(allRiders()[inv]?.name||"them")+" on WhatsApp.":"Ride posted")}
     catch(err){toast(err?.code==="quota_exceeded"?"The ride board is full. Cancel old rides first.":"Couldn't post the ride. "+(err?.message||""))}
   }
@@ -964,18 +1196,23 @@ document.addEventListener("submit",async e=>{
 
 /* ---------- live data ---------- */
 render();
+wxLoad();
 (async()=>{
   const use=window.claude&&window.claude.use;
   if(!use){S.loading=false;S.standalone=true;S.demo=true;render();return}
   const [db,user]=await Promise.all([window.claude.use("db"),window.claude.use("user")]);
   if(!db){S.loading=false;S.error="Sign in to see and share rider profiles.";render();return}
   S.db=db;S.live=true;
+  db.doc("weather/forecast").onSnapshot(s=>{if(!s.exists||WX.live)return;const d=s.data();if(d&&d.locs&&(!WX.f||d.updatedAt>WX.f.updatedAt)){WX.f=d;wxRefresh()}},()=>{});
   S.uid=user?await user.id():null;
   if(!S.uid)S.readOnly=true;
   if(user){const c=await user.can("data.write");if(c===false)S.readOnly=true;S.canEdit=await user.canEdit()}
   if(S.uid){try{const v=await db.doc("verify/"+S.uid).get();S.myVerify=v.exists?v.data():null;if(S.tab==="profile"&&!me()){S.vdraft=null;renderProfile()}}catch{}}
   db.collection("highlights").onSnapshot(snap=>{S.highlights=snap.docs.map(d=>({...d.data(),_id:d.id}));
     if(dlg.open&&S.openRoute&&$("#hl-list"))$("#hl-list").innerHTML=hlList(S.openRoute);if(S.tab==="routes")renderRoutes()},()=>{});
+  const rsRefresh=()=>{if(dlg.open&&S.openRoute&&$("#rs-slot")){$("#rs-slot").innerHTML=roadBox(routeById(S.openRoute))}if(S.tab==="routes"||S.tab==="rides")soft()};
+  db.doc("roads/status").onSnapshot(x=>{S.roads=x.exists?x.data():null;rsRefresh()},()=>{});
+  db.collection("roadreports").onSnapshot(snap=>{S.reports=snap.docs.map(d=>({...d.data(),_id:d.id}));rsRefresh()},()=>{});
   db.collection("verified").onSnapshot(snap=>{const o={};snap.docs.forEach(d=>o[d.id]=d.data());S.verified=o;soft()},()=>{});
   const timer=setTimeout(()=>{if(S.loading){S.loading=false;S.error="The rider board can't be reached yet.";S.live=false;soft()}},10000);
   let gotR=false,gotRides=false;
