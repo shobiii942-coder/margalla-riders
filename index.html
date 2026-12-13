@@ -425,6 +425,7 @@ dialog::backdrop{background:rgba(0,0,0,.7);backdrop-filter:blur(3px)}
 /* Hero ride video: real footage, muted loop, with play/pause; pauses off-screen and for reduced motion */
 (function(){
   const v=document.getElementById("scene");if(!v)return;
+  if(!(window.claude&&window.claude.use))v.addEventListener("error",function alt(){v.removeEventListener("error",alt);v.src="ride.mp4"});
   v.src=(window.claude&&window.claude.use)?"/_blob/e667c363511ee6a6c54221b57f66b234":"media/ride.mp4";
   const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;let want=!reduce,vis=true;
   const btn=document.getElementById("vctl"),ico=document.getElementById("vico");
